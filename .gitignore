@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+.pnp.*
+.yarn/
+
+# Vercel
+.vercel/
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# Environment
+.env
+.env.local
+.env.*.local

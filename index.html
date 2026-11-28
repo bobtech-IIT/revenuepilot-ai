@@ -1,0 +1,2673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RevenuePilot AI — Plug-and-Play Sales Productivity Suite</title>
+
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="RevenuePilot AI is a zero-hallucination enterprise sales productivity suite. Auto-generate proposals, quotes, RFP responses, track distributor health, and compile Monday leadership briefs — all deterministically." />
+  <meta name="keywords" content="sales automation, AI sales, proposal generator, quote builder, RFP response, distributor tracker, pipeline management, BYOK AI, enterprise sales" />
+  <meta name="author" content="RevenuePilot AI" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="RevenuePilot AI — Zero-Hallucination Enterprise Sales OS" />
+  <meta property="og:description" content="Save 8–10 hours/week per rep with deterministic sales automation. Auto-generate proposals, quotes, track distributor health, and compile leadership briefs." />
+  <meta property="og:site_name" content="RevenuePilot AI" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="RevenuePilot AI — Zero-Hallucination Enterprise Sales OS" />
+  <meta name="twitter:description" content="Save 8–10 hours/week per rep with deterministic sales automation." />
+
+  <!-- PWA / Mobile -->
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="RevenuePilot AI" />
+  <link rel="manifest" href="/manifest.json" />
+
+  <!-- Performance: DNS Prefetch & Preconnect -->
+  <link rel="dns-prefetch" href="https://cdn.tailwindcss.com" />
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
+  <link rel="dns-prefetch" href="https://unpkg.com" />
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+
+  <!-- Favicon (inline SVG data URI) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%234f46e5'/%3E%3Ctext x='50' y='68' text-anchor='middle' font-size='52' font-weight='bold' fill='white'%3ERP%3C/text%3E%3C/svg%3E" />
+
+  <!-- Core Scripts -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "RevenuePilot AI",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "description": "Zero-hallucination enterprise sales productivity suite with deterministic proposal generation, quote building, RFP response automation, distributor health tracking, and Monday leadership briefs.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "featureList": [
+      "Deterministic Quote & Slab Engine",
+      "Client-Ready Proposal Generator",
+      "Key-Account Pitch Deck Builder",
+      "Technical RFP Compliance Matrix",
+      "Distributor Health & Pipeline Tracker",
+      "1-Page Monday Leadership Brief",
+      "Universal BYOK AI (OpenAI, Gemini, Claude, Any API)",
+      "CSV/XLS/XLSX/JSON Data Ingestion"
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+    html, body {
+      font-family: var(--font-sans);
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .hero-mesh {
+      background-color: #0b1120;
+      background-image:
+        radial-gradient(at 18% 20%, rgba(79, 70, 229, 0.34) 0px, transparent 52%),
+        radial-gradient(at 82% 18%, rgba(16, 185, 129, 0.22) 0px, transparent 48%),
+        radial-gradient(at 72% 84%, rgba(56, 189, 248, 0.22) 0px, transparent 50%);
+    }
+    .nav-item.active {
+      background: linear-gradient(90deg, rgba(99, 102, 241, 0.22) 0%, rgba(99, 102, 241, 0.06) 100%);
+      color: #ffffff;
+      border-left: 3px solid #818cf8;
+    }
+    .nav-item {
+      border-left: 3px solid transparent;
+    }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+      .print-expand { max-width: 100% !important; margin: 0 !important; padding: 0 !important; box-shadow: none !important; border: none !important; }
+    }
+    /* Smooth scrolling & transitions */
+    html { scroll-behavior: smooth; }
+    * { -webkit-tap-highlight-color: transparent; }
+    .app-view { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes slideInRight { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+    #toast-container > div { animation: slideInRight 0.25s ease-out; }
+    /* Focus ring for accessibility */
+    :focus-visible { outline: 2px solid #6366f1; outline-offset: 2px; border-radius: 4px; }
+    /* Skip-to-content link (accessibility) */
+    .skip-to-content { position: absolute; top: -100%; left: 50%; transform: translateX(-50%); z-index: 9999; padding: 0.5rem 1rem; background: #4f46e5; color: white; border-radius: 0 0 0.5rem 0.5rem; font-size: 0.75rem; font-weight: 600; transition: top 0.2s; }
+    .skip-to-content:focus { top: 0; }
+  </style>
+</head>
+<body class="antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Accessibility: Skip to Content -->
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none no-print"></div>
+
+  <!-- ==================== AUTHENTICATION VIEW ==================== -->
+  <section id="auth-screen" class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Left Brand Hero -->
+    <div class="hero-mesh text-white lg:w-5/12 xl:w-1/2 p-8 sm:p-12 lg:p-16 flex flex-col justify-between relative overflow-hidden">
+      <div>
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-medium tracking-wide text-indigo-200 mb-8">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          PLUG-AND-PLAY AI SALES PRODUCTIVITY SUITE
+        </div>
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-500 to-emerald-400 flex items-center justify-center shadow-lg shadow-indigo-500/30">
+            <i data-lucide="layers" class="w-6 h-6 text-white"></i>
+          </div>
+          <div>
+            <h1 class="text-2xl font-bold tracking-tight">RevenuePilot AI</h1>
+            <p class="text-xs text-slate-400">Zero-Hallucination Enterprise Sales OS</p>
+          </div>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight leading-tight text-white mb-4">
+          Save 8–10 hours/week per rep with deterministic sales automation.
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl mb-8">
+          Two production-ready plug-and-play software modules unified under one secure workspace—pre-loaded with public Kaggle &amp; Maven Analytics B2B datasets, universal CSV/XLS/XLSX/JSON ingestion, and unrestricted BYOK AI support.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+            <div class="flex items-center gap-2 text-indigo-300 text-xs font-semibold uppercase tracking-wider mb-1.5">
+              <i data-lucide="file-text" class="w-4 h-4"></i> Software 1
+            </div>
+            <h3 class="font-semibold text-sm text-white mb-1">Proposal, Quote &amp; RFP Prep Copilot</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">Ingest product catalogs, dealer price slabs &amp; winning pitches to auto-generate client-ready proposals, decks, and RFP matrices.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+            <div class="flex items-center gap-2 text-emerald-300 text-xs font-semibold uppercase tracking-wider mb-1.5">
+              <i data-lucide="activity" class="w-4 h-4"></i> Software 2
+            </div>
+            <h3 class="font-semibold text-sm text-white mb-1">Distributor Health &amp; Pipeline Tracker</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">Track weekly primary vs. secondary variance, flag stagnant deals &amp; at-risk dealers, and compile 1-page Monday leadership briefs.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-400">
+        <div class="flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+          <span>Deterministic Math Engine · Zero Hallucination</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <i data-lucide="key-round" class="w-4 h-4 text-indigo-400"></i>
+          <span>Universal BYOK (OpenAI, Gemini, Claude, Any API)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Auth Form Panel -->
+    <div class="flex-1 flex items-center justify-center p-6 sm:p-10 lg:p-16 bg-slate-50">
+      <div class="w-full max-w-md bg-white rounded-2xl shadow-xl shadow-slate-200/70 border border-slate-200/80 p-7 sm:p-9">
+        <!-- Auth Mode Tabs -->
+        <div class="flex rounded-xl bg-slate-100 p-1 mb-6">
+          <button type="button" id="tab-login" class="flex-1 py-2 text-xs font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition">Sign In</button>
+          <button type="button" id="tab-register" class="flex-1 py-2 text-xs font-semibold rounded-lg text-slate-500 hover:text-slate-900 transition">Create Account</button>
+          <button type="button" id="tab-reset" class="flex-1 py-2 text-xs font-semibold rounded-lg text-slate-500 hover:text-slate-900 transition">Reset Password</button>
+        </div>
+
+        <!-- SIGN IN FORM -->
+        <form id="form-login" class="space-y-4">
+          <div>
+            <h3 class="text-xl font-bold text-slate-900">Welcome back</h3>
+            <p class="text-xs text-slate-500 mt-1">Sign in to access both AI sales productivity applications.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-indigo-50/80 border border-indigo-100 flex items-start justify-between gap-3">
+            <div class="text-xs text-indigo-900">
+              <div class="font-semibold">Default Workspace Account</div>
+              <div class="text-indigo-700 mt-0.5 font-mono text-[11px]">babu.edu@gmail.com · SalesPro@2026</div>
+            </div>
+            <button type="button" id="btn-quick-fill" class="shrink-0 px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-[11px] font-semibold hover:bg-indigo-700 transition">Auto-Fill</button>
+          </div>
+          <div>
+            <label for="login-email" class="block text-xs font-semibold text-slate-700 mb-1.5">Email Address</label>
+            <input id="login-email" type="email" required value="babu.edu@gmail.com" placeholder="babu.edu@gmail.com" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition" />
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="login-password" class="block text-xs font-semibold text-slate-700">Password</label>
+              <button type="button" id="link-forgot-pw" class="text-xs font-semibold text-indigo-600 hover:text-indigo-700">Forgot password?</button>
+            </div>
+            <div class="relative">
+              <input id="login-password" type="password" required value="SalesPro@2026" placeholder="Enter your password" class="w-full px-3.5 py-2.5 pr-10 text-sm rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition" />
+              <button type="button" id="btn-toggle-pw" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700" aria-label="Toggle password visibility">
+                <i data-lucide="eye" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+          <div class="flex items-center justify-between">
+            <label class="inline-flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
+              <input id="login-remember" type="checkbox" checked class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+              Keep me signed in
+            </label>
+          </div>
+          <div id="login-error" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 font-medium"></div>
+          <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-sm font-semibold shadow-md shadow-slate-900/10 transition flex items-center justify-center gap-2">
+            <span>Sign In to Workspace</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </form>
+
+        <!-- REGISTER FORM -->
+        <form id="form-register" class="space-y-4 hidden">
+          <div>
+            <h3 class="text-xl font-bold text-slate-900">Create workspace account</h3>
+            <p class="text-xs text-slate-500 mt-1">Credentials are salted &amp; hashed locally in your browser.</p>
+          </div>
+          <div>
+            <label for="reg-name" class="block text-xs font-semibold text-slate-700 mb-1.5">Full Name</label>
+            <input id="reg-name" type="text" required placeholder="Babu Chakraborty" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none" />
+          </div>
+          <div>
+            <label for="reg-email" class="block text-xs font-semibold text-slate-700 mb-1.5">Work Email</label>
+            <input id="reg-email" type="email" required placeholder="name@company.com" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none" />
+          </div>
+          <div>
+            <label for="reg-password" class="block text-xs font-semibold text-slate-700 mb-1.5">Password (min 8 chars)</label>
+            <input id="reg-password" type="password" required minlength="8" placeholder="Create a strong password" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none" />
+          </div>
+          <div id="reg-error" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 font-medium"></div>
+          <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition">Create Account &amp; Sign In</button>
+        </form>
+
+        <!-- PASSWORD RESET FORM -->
+        <div id="form-reset-wrap" class="space-y-4 hidden">
+          <div>
+            <h3 class="text-xl font-bold text-slate-900">Reset your password</h3>
+            <p class="text-xs text-slate-500 mt-1">Verify your email with a one-time security code to set a new password.</p>
+          </div>
+          <div id="reset-step-1" class="space-y-4">
+            <div>
+              <label for="reset-email" class="block text-xs font-semibold text-slate-700 mb-1.5">Registered Email</label>
+              <input id="reset-email" type="email" value="babu.edu@gmail.com" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none" />
+            </div>
+            <button type="button" id="btn-send-otp" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition">Send 6-Digit Verification Code</button>
+          </div>
+          <div id="reset-step-2" class="space-y-4 hidden">
+            <div id="otp-banner" class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900"></div>
+            <div>
+              <label for="reset-otp" class="block text-xs font-semibold text-slate-700 mb-1.5">6-Digit Verification Code</label>
+              <input id="reset-otp" type="text" maxlength="6" placeholder="Enter 6-digit code" class="w-full px-3.5 py-2.5 text-sm font-mono tracking-widest rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none" />
+            </div>
+            <div>
+              <label for="reset-new-pw" class="block text-xs font-semibold text-slate-700 mb-1.5">New Password (min 8 chars)</label>
+              <input id="reset-new-pw" type="password" minlength="8" placeholder="Enter new password" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none" />
+            </div>
+            <div id="reset-error" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 font-medium"></div>
+            <button type="button" id="btn-confirm-reset" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-sm font-semibold transition">Update Password</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN WORKSPACE SHELL ==================== -->
+  <div id="app-shell" class="hidden min-h-screen flex bg-slate-50">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-slate-950/60 z-30 hidden lg:hidden no-print"></div>
+
+    <!-- Left Sidebar -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-68 max-w-[272px] bg-slate-950 text-slate-300 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-200 no-print shrink-0" role="navigation" aria-label="Main navigation">
+      <div class="overflow-y-auto custom-scroll flex-1">
+        <!-- Logo -->
+        <div class="h-16 px-5 flex items-center justify-between border-b border-slate-800/80">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-emerald-400 flex items-center justify-center">
+              <i data-lucide="layers" class="w-4 h-4 text-white"></i>
+            </div>
+            <div>
+              <div class="text-sm font-bold text-white leading-none">RevenuePilot AI</div>
+              <div class="text-[10px] text-slate-400 mt-0.5">Sales Automation Suite</div>
+            </div>
+          </div>
+          <button type="button" id="btn-close-sidebar" class="lg:hidden text-slate-400 hover:text-white p-1" aria-label="Close navigation">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Software 1 Nav -->
+        <div class="px-3 pt-5 pb-2">
+          <div class="px-3 text-[10px] font-bold uppercase tracking-wider text-indigo-400 mb-2 flex items-center gap-1.5">
+            <i data-lucide="sparkles" class="w-3 h-3"></i> Software 1 · Proposal &amp; RFP Copilot
+          </div>
+          <nav class="space-y-1">
+            <button type="button" data-view="copilot-builder" class="nav-item active w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium hover:bg-slate-900 hover:text-white transition text-left">
+              <i data-lucide="calculator" class="w-4 h-4 shrink-0"></i> Quote &amp; Slab Configurator
+            </button>
+            <button type="button" data-view="copilot-outputs" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium hover:bg-slate-900 hover:text-white transition text-left">
+              <i data-lucide="file-check-2" class="w-4 h-4 shrink-0"></i> Proposal, Deck &amp; RFP Studio
+            </button>
+            <button type="button" data-view="copilot-data" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium hover:bg-slate-900 hover:text-white transition text-left">
+              <i data-lucide="database" class="w-4 h-4 shrink-0"></i> Catalog, Slabs &amp; Pitches
+            </button>
+          </nav>
+        </div>
+
+        <!-- Software 2 Nav -->
+        <div class="px-3 pt-4 pb-2">
+          <div class="px-3 text-[10px] font-bold uppercase tracking-wider text-emerald-400 mb-2 flex items-center gap-1.5">
+            <i data-lucide="activity" class="w-3 h-3"></i> Software 2 · Distributor &amp; Pipeline
+          </div>
+          <nav class="space-y-1">
+            <button type="button" data-view="tracker-dashboard" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium hover:bg-slate-900 hover:text-white transition text-left">
+              <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i> Executive Command Center
+            </button>
+            <button type="button" data-view="tracker-distributors" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium hover:bg-slate-900 hover:text-white transition text-left">
+              <i data-lucide="truck" class="w-4 h-4 shrink-0"></i> Primary vs. Secondary Sales
+            </button>
+            <button type="button" data-view="tracker-pipeline" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium hover:bg-slate-900 hover:text-white transition text-left">
+              <i data-lucide="git-branch" class="w-4 h-4 shrink-0"></i> Stagnant Deals &amp; Schemes
+            </button>
+            <button type="button" data-view="tracker-brief" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium hover:bg-slate-900 hover:text-white transition text-left">
+              <i data-lucide="newspaper" class="w-4 h-4 shrink-0"></i> 1-Page Monday Brief
+            </button>
+          </nav>
+        </div>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="p-3 border-t border-slate-800/80 space-y-2">
+        <button type="button" id="btn-open-byok-side" class="w-full p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 flex items-center justify-between transition text-left">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="byok-dot-side" class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+            <div class="truncate">
+              <div class="text-[11px] font-semibold text-white truncate" id="byok-label-side">Deterministic Mode</div>
+              <div class="text-[10px] text-slate-400 truncate">Configure BYOK AI Key</div>
+            </div>
+          </div>
+          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+        </button>
+
+        <div class="flex items-center justify-between px-2 py-1.5">
+          <div class="flex items-center gap-2 min-w-0">
+            <div class="w-7 h-7 rounded-full bg-indigo-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0" id="user-avatar">BC</div>
+            <div class="truncate">
+              <div class="text-xs font-semibold text-white truncate" id="user-email-display">babu.edu@gmail.com</div>
+              <button type="button" id="btn-open-account" class="text-[10px] text-indigo-400 hover:text-indigo-300">Account &amp; Password</button>
+            </div>
+          </div>
+          <button type="button" id="btn-logout" title="Sign Out" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-900 transition">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="sticky top-0 z-20 h-16 bg-white/90 backdrop-blur border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-3 no-print">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" id="btn-open-sidebar" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Open navigation">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div class="min-w-0">
+            <h2 id="page-title" class="text-sm sm:text-base font-bold text-slate-900 truncate">Quote &amp; Slab Configurator</h2>
+            <p id="page-subtitle" class="text-[11px] text-slate-500 truncate hidden sm:block">Software 1 · Automated Sales Proposal, Quote &amp; RFP Prep Copilot</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="btn-open-upload" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
+            <i data-lucide="upload-cloud" class="w-3.5 h-3.5 text-indigo-600"></i>
+            <span class="hidden sm:inline">Upload CSV / XLS</span>
+          </button>
+          <button type="button" id="btn-open-byok-top" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/80 text-xs font-semibold transition">
+            <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
+            <span id="byok-badge-top" class="hidden md:inline">BYOK AI</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content Container -->
+      <main id="main-content" class="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto space-y-6" role="main">
+
+        <!-- ==================== VIEW 1A: QUOTE & SLAB CONFIGURATOR ==================== -->
+        <div id="view-copilot-builder" class="app-view space-y-6">
+          <!-- KPI Strip -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Catalog SKUs Loaded</div>
+              <div class="text-2xl font-bold text-slate-900 tabular-nums mt-1" id="kpi-sku-count">7</div>
+              <div class="text-[11px] text-emerald-600 font-medium mt-1">Kaggle / Maven CRM Dataset</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Active Quote Net Total</div>
+              <div class="text-2xl font-bold text-indigo-600 tabular-nums mt-1" id="kpi-quote-total">$0</div>
+              <div class="text-[11px] text-slate-500 mt-1" id="kpi-quote-slab-info">Auto-slab applied</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Volume Slab Savings</div>
+              <div class="text-2xl font-bold text-emerald-600 tabular-nums mt-1" id="kpi-quote-savings">$0</div>
+              <div class="text-[11px] text-slate-500 mt-1" id="kpi-quote-discount-pct">0.0% blended discount</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Est. Gross Margin</div>
+              <div class="text-2xl font-bold text-slate-900 tabular-nums mt-1" id="kpi-quote-margin">0.0%</div>
+              <div class="text-[11px] text-indigo-600 font-medium mt-1">100% Deterministic Math</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+            <!-- Left: Deal Metadata & Line Items -->
+            <div class="xl:col-span-8 space-y-6">
+              <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                  <div>
+                    <h3 class="text-sm font-bold text-slate-900">Client &amp; Commercial Parameters</h3>
+                    <p class="text-xs text-slate-500">All numbers flow deterministically into proposals, decks, and Excel exports.</p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <select id="quote-currency" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white">
+                      <option value="USD">USD ($)</option>
+                      <option value="INR">INR (₹ · 84x)</option>
+                      <option value="EUR">EUR (€ · 0.92x)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Client / Account Name</label>
+                    <input id="q-client" type="text" value="Acme Enterprise Systems" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-indigo-500 outline-none" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Decision Maker &amp; Title</label>
+                    <input id="q-contact" type="text" value="VP of IT Infrastructure" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-indigo-500 outline-none" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Region / Territory</label>
+                    <select id="q-region" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white">
+                      <option value="Central">Central</option>
+                      <option value="East">East</option>
+                      <option value="West">West</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Tax / GST (%)</label>
+                    <input id="q-tax" type="number" min="0" max="40" step="0.5" value="18" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 tabular-nums" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Quote Validity (Days)</label>
+                    <input id="q-validity" type="number" min="7" max="180" value="30" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 tabular-nums" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Payment Terms</label>
+                    <select id="q-terms" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white">
+                      <option value="Net 30 Days">Net 30 Days</option>
+                      <option value="50% Advance / 50% Delivery">50% Advance / 50% Delivery</option>
+                      <option value="Net 45 Days (Approved Credit)">Net 45 Days (Approved Credit)</option>
+                      <option value="100% Against Proforma Invoice">100% Against Proforma Invoice</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Line Items Builder -->
+              <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                  <div>
+                    <h3 class="text-sm font-bold text-slate-900">Quote Line Items &amp; Automatic Dealer Slab Engine</h3>
+                    <p class="text-xs text-slate-500">Select SKUs and quantities; the matching dealer price slab is applied automatically.</p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <select id="add-sku-select" class="px-3 py-1.5 text-xs rounded-xl border border-slate-300 bg-white max-w-[200px]"></select>
+                    <button type="button" id="btn-add-line" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
+                      <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add SKU
+                    </button>
+                  </div>
+                </div>
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                      <tr class="border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
+                        <th class="py-2.5 pr-3">Product / SKU</th>
+                        <th class="py-2.5 px-2 text-right">List Price</th>
+                        <th class="py-2.5 px-2 text-center">Qty</th>
+                        <th class="py-2.5 px-2">Applied Slab</th>
+                        <th class="py-2.5 px-2 text-right">Net Unit</th>
+                        <th class="py-2.5 px-2 text-right">Line Total</th>
+                        <th class="py-2.5 pl-2 text-right">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="quote-lines-tbody" class="divide-y divide-slate-100"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Commercial Summary & Quick Actions -->
+            <div class="xl:col-span-4 space-y-6">
+              <div class="bg-slate-900 text-white rounded-2xl p-6 shadow-lg">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-indigo-300">Deterministic Quote Summary</span>
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-semibold">Verified</span>
+                </div>
+                <div class="space-y-2.5 text-xs border-b border-slate-800 pb-4">
+                  <div class="flex justify-between text-slate-300"><span>Gross List Value</span><span id="sum-gross" class="tabular-nums font-medium">$0.00</span></div>
+                  <div class="flex justify-between text-emerald-400"><span>Dealer Slab Discount</span><span id="sum-discount" class="tabular-nums font-medium">-$0.00</span></div>
+                  <div class="flex justify-between text-slate-200 font-semibold"><span>Net Subtotal</span><span id="sum-subtotal" class="tabular-nums">$0.00</span></div>
+                  <div class="flex justify-between text-slate-300"><span id="sum-tax-label">Tax (18%)</span><span id="sum-tax" class="tabular-nums">$0.00</span></div>
+                </div>
+                <div class="flex items-baseline justify-between pt-4 pb-5">
+                  <span class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Grand Total</span>
+                  <span id="sum-grand" class="text-2xl font-bold text-white tabular-nums">$0.00</span>
+                </div>
+                <div class="space-y-2.5">
+                  <button type="button" id="btn-go-proposal" class="w-full py-2.5 px-4 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-semibold transition flex items-center justify-center gap-2">
+                    <i data-lucide="file-text" class="w-4 h-4"></i> Open Proposal, Deck &amp; RFP Studio
+                  </button>
+                  <div class="grid grid-cols-2 gap-2">
+                    <button type="button" id="btn-export-quote-xlsx" class="py-2 px-3 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold transition flex items-center justify-center gap-1.5">
+                      <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 text-emerald-400"></i> Excel (.xlsx)
+                    </button>
+                    <button type="button" id="btn-export-quote-csv" class="py-2 px-3 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold transition flex items-center justify-center gap-1.5">
+                      <i data-lucide="download" class="w-3.5 h-3.5 text-indigo-300"></i> CSV
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Active Dealer Price Slabs Reference -->
+              <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5">
+                <div class="flex items-center justify-between mb-3">
+                  <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider">Active Dealer Price Slabs</h4>
+                  <button type="button" data-view-jump="copilot-data" class="text-[11px] font-semibold text-indigo-600 hover:underline">Edit Slabs</button>
+                </div>
+                <div id="slabs-mini-list" class="space-y-2 text-xs"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== VIEW 1B: PROPOSAL, DECK & RFP STUDIO ==================== -->
+        <div id="view-copilot-outputs" class="app-view hidden space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-3 rounded-2xl border border-slate-200/80 shadow-sm no-print">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" data-studio-tab="proposal" class="studio-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white transition">Client Proposal</button>
+              <button type="button" data-studio-tab="deck" class="studio-tab px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">Key-Account Pitch Deck</button>
+              <button type="button" data-studio-tab="rfp" class="studio-tab px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">Technical RFP Matrix</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="btn-ai-enhance-proposal" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Enhance with BYOK AI
+              </button>
+              <button type="button" id="btn-dl-studio-html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i> HTML Report
+              </button>
+              <button type="button" id="btn-dl-studio-md" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
+                <i data-lucide="file-code" class="w-3.5 h-3.5"></i> Markdown
+              </button>
+              <button type="button" id="btn-print-studio" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
+                <i data-lucide="printer" class="w-3.5 h-3.5"></i> Print / PDF
+              </button>
+            </div>
+          </div>
+
+          <!-- Studio Panel 1: Client-Ready Proposal -->
+          <div id="studio-panel-proposal" class="studio-panel bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-10 print-expand">
+            <div id="proposal-render-target"></div>
+          </div>
+
+          <!-- Studio Panel 2: Key-Account Pitch Deck -->
+          <div id="studio-panel-deck" class="studio-panel hidden space-y-4">
+            <div class="bg-slate-950 text-white rounded-2xl p-6 sm:p-10 min-h-[420px] flex flex-col justify-between shadow-xl relative overflow-hidden">
+              <div class="flex items-center justify-between text-xs text-slate-400 border-b border-white/10 pb-3 mb-6">
+                <span id="deck-slide-kicker" class="uppercase tracking-wider font-semibold text-indigo-300">Slide 1 of 6</span>
+                <span id="deck-client-badge" class="font-medium"></span>
+              </div>
+              <div id="deck-slide-body" class="flex-1 flex flex-col justify-center"></div>
+              <div class="flex items-center justify-between pt-6 mt-6 border-t border-white/10">
+                <button type="button" id="btn-deck-prev" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold transition">
+                  <i data-lucide="chevron-left" class="w-4 h-4"></i> Previous
+                </button>
+                <div id="deck-dots" class="flex items-center gap-1.5"></div>
+                <button type="button" id="btn-deck-next" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-xs font-semibold transition">
+                  Next <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Studio Panel 3: Technical RFP Prep Matrix -->
+          <div id="studio-panel-rfp" class="studio-panel hidden space-y-5">
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                <div>
+                  <h3 class="text-sm font-bold text-slate-900">RFP Question &amp; Requirement Ingestion</h3>
+                  <p class="text-xs text-slate-500">Enter one RFP question per line (or upload CSV/TXT). Responses are strictly matched against your loaded catalog, slabs, and winning pitches.</p>
+                </div>
+                <button type="button" id="btn-run-rfp" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
+                  <i data-lucide="cpu" class="w-3.5 h-3.5"></i> Generate Grounded RFP Responses
+                </button>
+              </div>
+              <textarea id="rfp-input-questions" rows="4" class="w-full p-3 text-xs rounded-xl border border-slate-300 focus:border-indigo-500 outline-none font-mono">1. Confirm enterprise workstation and server hardware pricing for volume deployments above 25 units.
+2. What is your historical win rate and reliability track record for the GTX and MG product lines?
+3. Detail payment terms, quote validity, and standard warranty/SLA coverage for regional offices.
+4. Can your solution scale to high-density compute clusters (GTK 500 class) with tiered partner discounts?</textarea>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 overflow-x-auto">
+              <div class="flex items-center justify-between mb-3">
+                <h4 class="text-sm font-bold text-slate-900">Technical RFP Compliance Matrix</h4>
+                <button type="button" id="btn-export-rfp-xlsx" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold transition">
+                  <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i> Download RFP Excel
+                </button>
+              </div>
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
+                    <th class="py-2.5 pr-3 w-10">#</th>
+                    <th class="py-2.5 px-2 w-1/4">RFP Requirement</th>
+                    <th class="py-2.5 px-2 w-28">Compliance</th>
+                    <th class="py-2.5 px-2">Grounded Technical Response</th>
+                    <th class="py-2.5 pl-2 w-40">Evidence Source</th>
+                  </tr>
+                </thead>
+                <tbody id="rfp-matrix-tbody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== VIEW 1C: CATALOG, SLABS & PITCH LIBRARY ==================== -->
+        <div id="view-copilot-data" class="app-view hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div class="bg-white rounded-2xl border border-slate-200/80 p-5 flex flex-col justify-between">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900 mb-1">Upload Custom Catalog / Slabs</h3>
+                <p class="text-xs text-slate-500 mb-4">Supports CSV, XLS, XLSX, ODS, TSV, JSON. Auto-maps columns with zero manual formatting required.</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" id="btn-data-upload-trigger" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">Upload File</button>
+                <button type="button" id="btn-dl-templates" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">Download Sample .xlsx</button>
+              </div>
+            </div>
+            <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200/80 p-5">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-sm font-bold text-slate-900">Dealer Volume Price Slabs (Editable)</h3>
+                <span class="text-[11px] text-slate-500">Changes recalculate active quotes immediately</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="border-b border-slate-200 text-[11px] uppercase text-slate-500">
+                      <th class="py-2 pr-3">Tier Name</th>
+                      <th class="py-2 px-2">Min Qty</th>
+                      <th class="py-2 px-2">Max Qty</th>
+                      <th class="py-2 px-2">Discount %</th>
+                    </tr>
+                  </thead>
+                  <tbody id="slabs-edit-tbody" class="divide-y divide-slate-100"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product Catalog Table -->
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 overflow-x-auto">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">Active Product Catalog</h3>
+                <p class="text-xs text-slate-500">Pre-loaded from Maven Analytics / Kaggle CRM Sales Opportunities (`products.csv`).</p>
+              </div>
+              <button type="button" id="btn-reset-catalog" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Restore Kaggle Sample</button>
+            </div>
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
+                  <th class="py-2.5 pr-3">SKU / Product</th>
+                  <th class="py-2.5 px-2">Series</th>
+                  <th class="py-2.5 px-2 text-right">List Price (USD)</th>
+                  <th class="py-2.5 px-2 text-right">Unit Cost (USD)</th>
+                  <th class="py-2.5 px-2 text-right">Dataset Win Rate</th>
+                  <th class="py-2.5 pl-2">Key Technical Specs</th>
+                </tr>
+              </thead>
+              <tbody id="catalog-table-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+
+          <!-- Past Winning Pitches Library -->
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5">
+            <h3 class="text-sm font-bold text-slate-900 mb-3">Past Winning Pitches &amp; Proof Points Library</h3>
+            <div id="pitches-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </div>
+        </div>
+
+        <!-- ==================== VIEW 2A: TRACKER EXECUTIVE COMMAND CENTER ==================== -->
+        <div id="view-tracker-dashboard" class="app-view hidden space-y-6">
+          <!-- Interactive Threshold & Filter Bar -->
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-3">
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Regional Office</label>
+                <select id="trk-region-filter" class="px-3 py-1.5 text-xs font-semibold rounded-xl border border-slate-300 bg-white">
+                  <option value="ALL">All Regions (Central, East, West)</option>
+                  <option value="Central">Central</option>
+                  <option value="East">East</option>
+                  <option value="West">West</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Stagnant Deal Alert: <span id="lbl-stagnant-days" class="text-indigo-600 tabular-nums">21</span>+ days</label>
+                <input id="trk-stagnant-slider" type="range" min="7" max="60" value="21" class="w-36 accent-indigo-600" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Variance Alert: &gt;<span id="lbl-var-pct" class="text-rose-600 tabular-nums">20</span>%</label>
+                <input id="trk-variance-slider" type="range" min="5" max="40" value="20" class="w-36 accent-rose-600" />
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="btn-trk-export-xlsx" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
+                <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i> Export Full Excel
+              </button>
+              <button type="button" id="btn-trk-open-brief" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-semibold transition">
+                <i data-lucide="newspaper" class="w-3.5 h-3.5"></i> Monday Brief
+              </button>
+            </div>
+          </div>
+
+          <!-- KPI Cards -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Primary vs. Secondary Gap</div>
+              <div class="text-2xl font-bold text-slate-900 tabular-nums mt-1" id="trk-kpi-variance">0.0%</div>
+              <div class="text-[11px] text-slate-500 mt-1" id="trk-kpi-pv-sub">Sell-In vs. Sell-Out</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">At-Risk Dealers</div>
+              <div class="text-2xl font-bold text-rose-600 tabular-nums mt-1" id="trk-kpi-risk-dealers">0</div>
+              <div class="text-[11px] text-slate-500 mt-1">Channel stuffing / stockout</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Stagnant Pipeline Value</div>
+              <div class="text-2xl font-bold text-amber-600 tabular-nums mt-1" id="trk-kpi-stagnant-val">$0</div>
+              <div class="text-[11px] text-slate-500 mt-1" id="trk-kpi-stagnant-cnt">0 deals stalled</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Active Competitor Schemes</div>
+              <div class="text-2xl font-bold text-indigo-600 tabular-nums mt-1" id="trk-kpi-schemes">0</div>
+              <div class="text-[11px] text-rose-600 font-medium mt-1" id="trk-kpi-high-schemes">0 high-severity alerts</div>
+            </div>
+          </div>
+
+          <!-- Charts Row -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5">
+              <div class="flex items-center justify-between mb-3">
+                <div>
+                  <h3 class="text-sm font-bold text-slate-900">Weekly Primary vs. Secondary Sales Variance</h3>
+                  <p class="text-xs text-slate-500">Tracks channel sell-in against actual retail/dealer offtake.</p>
+                </div>
+              </div>
+              <div class="relative h-72"><canvas id="chart-primary-secondary"></canvas></div>
+            </div>
+            <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5">
+              <div class="flex items-center justify-between mb-3">
+                <div>
+                  <h3 class="text-sm font-bold text-slate-900">CRM Pipeline Value by Stage</h3>
+                  <p class="text-xs text-slate-500">Maven Analytics / Kaggle CRM schema breakdown.</p>
+                </div>
+              </div>
+              <div class="relative h-72"><canvas id="chart-pipeline-stage"></canvas></div>
+            </div>
+          </div>
+
+          <!-- Distributor Health Bar Chart -->
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">Distributor Health Index (0–100)</h3>
+                <p class="text-xs text-slate-500">Composite deterministic score from sell-through ratio, inventory variance, and credit days.</p>
+              </div>
+            </div>
+            <div class="relative h-72"><canvas id="chart-dealer-health"></canvas></div>
+          </div>
+        </div>
+
+        <!-- ==================== VIEW 2B: PRIMARY VS SECONDARY TABLE ==================== -->
+        <div id="view-tracker-distributors" class="app-view hidden space-y-6">
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 overflow-x-auto">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">Distributor Primary vs. Secondary Variance Ledger</h3>
+                <p class="text-xs text-slate-500">Positive variance (&gt;threshold) signals channel stuffing; negative variance signals stockout risk.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <input id="dist-search" type="text" placeholder="Search distributor or city..." class="px-3 py-1.5 text-xs rounded-xl border border-slate-300 outline-none focus:border-indigo-500" />
+                <button type="button" id="btn-export-dist-csv" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">Export CSV</button>
+              </div>
+            </div>
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
+                  <th class="py-2.5 pr-3">Distributor</th>
+                  <th class="py-2.5 px-2">Region</th>
+                  <th class="py-2.5 px-2 text-right">Primary (Sell-In)</th>
+                  <th class="py-2.5 px-2 text-right">Secondary (Offtake)</th>
+                  <th class="py-2.5 px-2 text-right">Variance %</th>
+                  <th class="py-2.5 px-2 text-right">Credit Days</th>
+                  <th class="py-2.5 px-2 text-right">Health Score</th>
+                  <th class="py-2.5 pl-2">Status Flag</th>
+                </tr>
+              </thead>
+              <tbody id="dist-table-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ==================== VIEW 2C: STAGNANT DEALS & COMPETITOR SCHEMES ==================== -->
+        <div id="view-tracker-pipeline" class="app-view hidden space-y-6">
+          <!-- Stagnant CRM Pipeline -->
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 overflow-x-auto">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">CRM Pipeline &amp; Stagnant Deal Monitor</h3>
+                <p class="text-xs text-slate-500">Flags open Prospecting / Engaging opportunities exceeding the stagnant days threshold.</p>
+              </div>
+              <button type="button" id="btn-export-pipe-csv" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">Export Pipeline CSV</button>
+            </div>
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
+                  <th class="py-2.5 pr-3">Account</th>
+                  <th class="py-2.5 px-2">Sales Agent</th>
+                  <th class="py-2.5 px-2">Region</th>
+                  <th class="py-2.5 px-2">Product</th>
+                  <th class="py-2.5 px-2">Stage</th>
+                  <th class="py-2.5 px-2 text-right">Deal Value</th>
+                  <th class="py-2.5 px-2 text-right">Days in Stage</th>
+                  <th class="py-2.5 pl-2">Risk Flag</th>
+                </tr>
+              </thead>
+              <tbody id="pipe-table-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+
+          <!-- Competitor Scheme Alerts -->
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">Competitor Trade Scheme Alerts</h3>
+                <p class="text-xs text-slate-500">Field intelligence feed compiled directly into the Monday Morning Leadership Brief.</p>
+              </div>
+              <button type="button" id="btn-open-scheme-modal" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Log Field Alert
+              </button>
+            </div>
+            <div id="schemes-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </div>
+        </div>
+
+        <!-- ==================== VIEW 2D: 1-PAGE MONDAY MORNING BRIEF ==================== -->
+        <div id="view-tracker-brief" class="app-view hidden space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-sm no-print">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">1-Page Monday Morning Leadership Brief</h3>
+              <p class="text-xs text-slate-500">Auto-compiled from live primary/secondary variance, stagnant CRM deals, and competitor alerts.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="btn-ai-brief" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Synthesize with BYOK AI
+              </button>
+              <button type="button" id="btn-dl-brief-html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i> HTML Brief
+              </button>
+              <button type="button" id="btn-dl-brief-md" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
+                <i data-lucide="file-code" class="w-3.5 h-3.5"></i> Markdown
+              </button>
+              <button type="button" id="btn-print-brief" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
+                <i data-lucide="printer" class="w-3.5 h-3.5"></i> Print 1-Pager
+              </button>
+            </div>
+          </div>
+
+          <div id="monday-brief-render" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-10 print-expand"></div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: UNIVERSAL BYOK AI CONFIGURATION ==================== -->
+  <div id="modal-byok" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="key-round" class="w-4 h-4 text-indigo-400"></i>
+          <h3 class="text-sm font-bold">Universal BYOK AI Engine (No Restrictions)</h3>
+        </div>
+        <button type="button" data-close-modal="modal-byok" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="p-6 space-y-4 text-xs">
+        <p class="text-slate-600 leading-relaxed">
+          Connect <strong>any</strong> AI model or API endpoint. Your key is stored only in your browser and sent directly to your chosen provider. Without a key, all analytics, pricing, and reports run 100% deterministically.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Provider Preset</label>
+            <select id="byok-provider" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+              <option value="openai">OpenAI (GPT-4o / o3-mini)</option>
+              <option value="gemini">Google Gemini (2.5 Flash / Pro)</option>
+              <option value="anthropic">Anthropic Claude (3.7 / 3.5)</option>
+              <option value="openrouter">OpenRouter (Any Model)</option>
+              <option value="groq">Groq (Llama / Mixtral)</option>
+              <option value="deepseek">DeepSeek</option>
+              <option value="custom">Custom OpenAI-Compatible URL</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Model ID (Any Free-Text)</label>
+            <input id="byok-model" type="text" placeholder="e.g. gpt-4o-mini or gemini-2.5-flash" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono" />
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">API Endpoint URL (Editable)</label>
+          <input id="byok-endpoint" type="url" placeholder="https://api.openai.com/v1/chat/completions" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono text-[11px]" />
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">API Key</label>
+          <input id="byok-key" type="password" placeholder="sk-... / AIza... / sk-ant-... / any key" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono" />
+        </div>
+        <div class="flex items-center justify-between gap-4">
+          <div class="flex-1">
+            <label class="block font-semibold text-slate-700 mb-1">Temperature (Anti-Hallucination: <span id="byok-temp-val">0.1</span>)</label>
+            <input id="byok-temp" type="range" min="0" max="1" step="0.1" value="0.1" class="w-full accent-indigo-600" />
+          </div>
+          <button type="button" id="btn-test-byok" class="mt-4 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold transition">Test Key</button>
+        </div>
+        <div id="byok-status-msg" class="hidden p-3 rounded-xl text-xs font-medium"></div>
+        <div class="flex items-center justify-between pt-2 border-t border-slate-200">
+          <button type="button" id="btn-clear-byok" class="text-rose-600 hover:underline font-semibold">Clear Key (Deterministic Mode)</button>
+          <div class="flex gap-2">
+            <button type="button" data-close-modal="modal-byok" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 font-semibold">Cancel</button>
+            <button type="button" id="btn-save-byok" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold">Save Settings</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: UNIVERSAL FILE UPLOAD ==================== -->
+  <div id="modal-upload" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="upload-cloud" class="w-4 h-4 text-emerald-400"></i>
+          <h3 class="text-sm font-bold">Universal Data Ingestion (CSV, XLS, XLSX, ODS, JSON, TXT)</h3>
+        </div>
+        <button type="button" data-close-modal="modal-upload" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="p-6 space-y-4 text-xs">
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1.5">Target Dataset</label>
+          <select id="upload-target" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-medium">
+            <option value="catalog">Software 1 · Product Catalog (product, series, price, cost, specs)</option>
+            <option value="slabs">Software 1 · Dealer Price Slabs (tier, min_qty, max_qty, discount_pct)</option>
+            <option value="rfp">Software 1 · RFP Questions List (.txt / .csv / .xlsx)</option>
+            <option value="distributors">Software 2 · Distributor Primary vs. Secondary Sales</option>
+            <option value="pipeline">Software 2 · CRM Sales Pipeline Opportunities</option>
+            <option value="schemes">Software 2 · Competitor Scheme Alerts</option>
+          </select>
+        </div>
+
+        <label for="universal-file-input" class="block border-2 border-dashed border-slate-300 hover:border-indigo-500 rounded-2xl p-6 text-center cursor-pointer bg-slate-50/70 transition">
+          <i data-lucide="file-up" class="w-8 h-8 text-indigo-500 mx-auto mb-2"></i>
+          <div class="font-semibold text-slate-800">Click to select any CSV, XLS, XLSX, ODS, JSON, or TXT file</div>
+          <div class="text-slate-500 mt-1">Columns are automatically detected &amp; normalized client-side via SheetJS</div>
+          <input id="universal-file-input" type="file" accept=".csv,.xls,.xlsx,.ods,.tsv,.json,.txt" class="hidden" />
+        </label>
+
+        <div id="upload-preview-box" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 space-y-2">
+          <div class="font-semibold" id="upload-preview-title"></div>
+          <div class="text-[11px] font-mono overflow-x-auto max-h-28" id="upload-preview-cols"></div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-slate-200">
+          <button type="button" id="btn-dl-all-templates" class="text-indigo-600 hover:underline font-semibold">Download Multi-Sheet Sample .xlsx</button>
+          <div class="flex gap-2">
+            <button type="button" data-close-modal="modal-upload" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 font-semibold">Close</button>
+            <button type="button" id="btn-commit-upload" disabled class="px-4 py-2 rounded-xl bg-indigo-600 disabled:bg-slate-300 text-white font-semibold transition">Import Dataset</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: LOG COMPETITOR SCHEME ALERT ==================== -->
+  <div id="modal-scheme" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <h3 class="text-sm font-bold">Log Competitor Scheme Alert</h3>
+        <button type="button" data-close-modal="modal-scheme" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="form-add-scheme" class="p-6 space-y-3 text-xs">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Competitor Name</label>
+            <input id="sch-comp" type="text" required placeholder="e.g. Apex Hardware" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Region</label>
+            <select id="sch-region" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+              <option value="Central">Central</option>
+              <option value="East">East</option>
+              <option value="West">West</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Affected Product Line</label>
+            <input id="sch-prod" type="text" required placeholder="e.g. GTX Pro" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Severity</label>
+            <select id="sch-sev" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Scheme / Trade Offer Details</label>
+          <input id="sch-offer" type="text" required placeholder="e.g. Extra 4% dealer margin + 45-day extended credit" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Recommended Counter-Move</label>
+          <input id="sch-action" type="text" required placeholder="e.g. Bundle free 1-year SLA extension on Gold slab" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+        </div>
+        <div class="flex justify-end gap-2 pt-3 border-t border-slate-200">
+          <button type="button" data-close-modal="modal-scheme" class="px-4 py-2 rounded-xl bg-slate-100 font-semibold">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 text-white font-semibold">Add Alert</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ACCOUNT & PASSWORD MANAGEMENT ==================== -->
+  <div id="modal-account" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <h3 class="text-sm font-bold">Account Security &amp; Password Reset</h3>
+        <button type="button" data-close-modal="modal-account" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="form-change-pw" class="p-6 space-y-3.5 text-xs">
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-slate-500">Signed in as</div>
+          <div id="acc-modal-email" class="font-bold text-slate-900 text-sm">babu.edu@gmail.com</div>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">New Password (min 8 chars)</label>
+          <input id="acc-new-pw" type="password" required minlength="8" placeholder="Enter new password" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Confirm New Password</label>
+          <input id="acc-confirm-pw" type="password" required minlength="8" placeholder="Re-enter new password" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2 border-t border-slate-200">
+          <button type="button" data-close-modal="modal-account" class="px-4 py-2 rounded-xl bg-slate-100 font-semibold">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 text-white font-semibold">Update Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* ==================== SAFE STORAGE & CRYPTO ==================== */
+    const storage = {
+      get(key, fallback) {
+        try {
+          const v = window.localStorage.getItem(key);
+          return v ? JSON.parse(v) : fallback;
+        } catch (_) { return fallback; }
+      },
+      set(key, val) {
+        try { window.localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
+      },
+      remove(key) {
+        try { window.localStorage.removeItem(key); } catch (_) {}
+      }
+    };
+
+    async function hashPassword(str) {
+      try {
+        if (window.crypto && window.crypto.subtle) {
+          const enc = new TextEncoder().encode('rp_salt_v1::' + str);
+          const buf = await window.crypto.subtle.digest('SHA-256', enc);
+          return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+      } catch (_) {}
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return 'fnv_' + (h >>> 0).toString(16);
+    }
+
+    function escapeHtml(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg, type) {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-rose-600 text-white',
+        info: 'bg-slate-900 text-white',
+        warn: 'bg-amber-600 text-white'
+      };
+      const el = document.createElement('div');
+      el.className = 'pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-xs font-semibold flex items-center justify-between gap-3 ' + (colors[type] || colors.info);
+      el.innerHTML = '<span>' + escapeHtml(msg) + '</span><button type="button" class="opacity-80 hover:opacity-100 text-sm leading-none">&times;</button>';
+      el.querySelector('button').addEventListener('click', () => el.remove());
+      container.appendChild(el);
+      setTimeout(() => { if (el.parentNode) el.remove(); }, 4500);
+    }
+
+    /* ==================== GROUNDED KAGGLE / MAVEN ANALYTICS DATASETS ==================== */
+    // Grounded in Maven Analytics / Kaggle CRM Sales Opportunities (products.csv)
+    const DEFAULT_CATALOG = [
+      { sku: 'GTX Basic', series: 'GTX', price: 550, cost: 340, winRate: 63.7, specs: 'Entry enterprise workstation node, 16GB ECC, 3-yr NBD warranty, EnergyStar certified.' },
+      { sku: 'GTX Plus Basic', series: 'GTX', price: 1096, cost: 690, winRate: 61.2, specs: 'Mid-tier workstation with dual NVMe RAID, 32GB ECC, remote IPMI management.' },
+      { sku: 'GTX Pro', series: 'GTX', price: 4821, cost: 3120, winRate: 62.5, specs: 'High-throughput departmental compute server, dual-socket, 10GbE SFP+, 24x7 SLA.' },
+      { sku: 'GTX Plus Pro', series: 'GTX', price: 5482, cost: 3480, winRate: 64.3, specs: 'Flagship enterprise node with redundant PSU, 128GB RAM, hardware encryption, 5-yr SLA.' },
+      { sku: 'MG Special', series: 'MG', price: 55, cost: 28, winRate: 64.8, specs: 'Modular peripheral & telemetry dongle, plug-and-play USB-C/IoT fleet sensor.' },
+      { sku: 'MG Advanced', series: 'MG', price: 3393, cost: 2150, winRate: 60.4, specs: 'Managed edge gateway appliance with zero-touch provisioning & SD-WAN failover.' },
+      { sku: 'GTK 500', series: 'GTK', price: 26768, cost: 17900, winRate: 58.9, specs: 'Data-center scale high-density compute rack unit, liquid-ready, mission-critical 99.99% SLA.' }
+    ];
+
+    const DEFAULT_SLABS = [
+      { tier: 'Standard (Tier 1)', minQty: 1, maxQty: 9, discountPct: 0 },
+      { tier: 'Silver Dealer (Tier 2)', minQty: 10, maxQty: 24, discountPct: 6 },
+      { tier: 'Gold Distributor (Tier 3)', minQty: 25, maxQty: 49, discountPct: 12 },
+      { tier: 'Platinum Key Account (Tier 4)', minQty: 50, maxQty: 99999, discountPct: 18 }
+    ];
+
+    const DEFAULT_PITCHES = [
+      {
+        title: 'Enterprise Fleet Refresh — GTX Plus Pro (64.3% Dataset Win Rate)',
+        segment: 'Enterprise IT / Regional Rollout',
+        summary: 'Won 42-unit deployment by anchoring on redundant PSU uptime, 5-year SLA inclusion, and 12% Gold Distributor slab savings that reduced 3-year TCO by 19%.'
+      },
+      {
+        title: 'High-Velocity Edge Rollout — MG Special + MG Advanced',
+        segment: 'Multi-Site Retail & Distribution',
+        summary: 'MG Special carries the highest dataset win rate (64.8%). Bundling MG Special telemetry nodes with MG Advanced edge gateways cut commissioning time from 4 weeks to 6 days.'
+      },
+      {
+        title: 'Mission-Critical Core Upgrade — GTK 500 Cluster',
+        segment: 'Data Center & Financial Services',
+        summary: 'Secured multi-rack GTK 500 ($26,768 list) order with 50% advance / 50% delivery milestone terms and dedicated regional deployment engineering.'
+      },
+      {
+        title: 'Branch Standardization — GTX Basic & GTX Plus Basic',
+        segment: 'Mid-Market & Regional Offices',
+        summary: 'Standardized 60 branch workstations using Platinum slab pricing (18% volume discount) and zero-touch remote management.'
+      }
+    ];
+
+    // Grounded in Kaggle FMCG / Distributor Primary vs Secondary Weekly Sales Schema
+    const DEFAULT_DISTRIBUTORS = [
+      { id: 'D-101', name: 'Apex Metro Distributors', region: 'West', week: 'W47', primarySales: 148000, secondarySales: 102000, creditDays: 52, closingStock: 46000 },
+      { id: 'D-102', name: 'Crestline Enterprise Supply', region: 'East', week: 'W47', primarySales: 112000, secondarySales: 108500, creditDays: 24, closingStock: 14200 },
+      { id: 'D-103', name: 'Heartland Tech Channel', region: 'Central', week: 'W47', primarySales: 96000, secondarySales: 68000, creditDays: 61, closingStock: 39500 },
+      { id: 'D-104', name: 'Pacific Rim Hardware Hub', region: 'West', week: 'W47', primarySales: 84000, secondarySales: 109000, creditDays: 19, closingStock: 6200 },
+      { id: 'D-105', name: 'Atlantic B2B Systems', region: 'East', week: 'W47', primarySales: 134000, secondarySales: 129000, creditDays: 28, closingStock: 18500 },
+      { id: 'D-106', name: 'Midwest Commercial Partners', region: 'Central', week: 'W47', primarySales: 78000, secondarySales: 75400, creditDays: 31, closingStock: 11800 },
+      { id: 'D-107', name: 'Summit IT Wholesale', region: 'West', week: 'W47', primarySales: 162000, secondarySales: 118000, creditDays: 58, closingStock: 51000 },
+      { id: 'D-108', name: 'Liberty Channel Corp', region: 'East', week: 'W47', primarySales: 69000, secondarySales: 89500, creditDays: 22, closingStock: 4800 },
+      { id: 'D-109', name: 'Prairie Link Distribution', region: 'Central', week: 'W47', primarySales: 91000, secondarySales: 87200, creditDays: 29, closingStock: 12900 },
+      { id: 'D-110', name: 'Vanguard Compute Dealers', region: 'East', week: 'W47', primarySales: 125000, secondarySales: 91000, creditDays: 49, closingStock: 41200 }
+    ];
+
+    const WEEKLY_TREND_BASE = [
+      { week: 'W44', primary: 980000, secondary: 935000 },
+      { week: 'W45', primary: 1045000, secondary: 962000 },
+      { week: 'W46', primary: 1090000, secondary: 954000 },
+      { week: 'W47', primary: 1099000, secondary: 977600 }
+    ];
+
+    // Grounded in Maven Analytics / Kaggle CRM Sales Opportunities (sales_pipeline.csv + sales_teams.csv)
+    const DEFAULT_PIPELINE = [
+      { id: 'OPP-8801', account: 'Kan-code', agent: 'Darcel Schlecht', region: 'Central', product: 'GTX Plus Pro', stage: 'Engaging', value: 54820, daysInStage: 34 },
+      { id: 'OPP-8802', account: 'Konex', agent: 'Vicki Laflamme', region: 'West', product: 'GTK 500', stage: 'Engaging', value: 80304, daysInStage: 29 },
+      { id: 'OPP-8803', account: 'Hottechi', agent: 'Anna Snelling', region: 'Central', product: 'GTX Pro', stage: 'Won', value: 48210, daysInStage: 12 },
+      { id: 'OPP-8804', account: 'Treequote', agent: 'Kami Bicknell', region: 'West', product: 'MG Advanced', stage: 'Prospecting', value: 33930, daysInStage: 26 },
+      { id: 'OPP-8805', account: 'Zotware', agent: 'Cassey Cress', region: 'East', product: 'GTX Plus Pro', stage: 'Engaging', value: 65784, daysInStage: 41 },
+      { id: 'OPP-8806', account: 'Ganjaflex', agent: 'Daniell Hammack', region: 'East', product: 'GTX Basic', stage: 'Won', value: 27500, daysInStage: 9 },
+      { id: 'OPP-8807', account: 'Condax', agent: 'Kary Hendrixson', region: 'West', product: 'GTX Pro', stage: 'Engaging', value: 43389, daysInStage: 14 },
+      { id: 'OPP-8808', account: 'Donquadtech', agent: 'Gladys Colclough', region: 'Central', product: 'GTK 500', stage: 'Prospecting', value: 53536, daysInStage: 38 },
+      { id: 'OPP-8809', account: 'Inity', agent: 'Moses Frase', region: 'East', product: 'MG Special', stage: 'Won', value: 11000, daysInStage: 7 },
+      { id: 'OPP-8810', account: 'Labdrill', agent: 'Reed Clapper', region: 'East', product: 'GTX Plus Basic', stage: 'Lost', value: 21920, daysInStage: 19 },
+      { id: 'OPP-8811', account: 'Finhigh', agent: 'Marty Freudenburg', region: 'Central', product: 'MG Advanced', stage: 'Engaging', value: 40716, daysInStage: 11 },
+      { id: 'OPP-8812', account: 'Sonron', agent: 'Maureen Marcano', region: 'West', product: 'GTX Plus Pro', stage: 'Won', value: 76748, daysInStage: 15 }
+    ];
+
+    const DEFAULT_SCHEMES = [
+      { id: 'SCH-1', competitor: 'NovaTech Systems', region: 'West', product: 'GTX Pro / GTX Plus Pro', severity: 'High', offer: 'Extra 5% backend dealer rebate + 60-day interest-free credit on 20+ unit orders.', action: 'Activate Gold Slab fast-track (12% upfront) + 1-yr extended SLA waiver for West top-5 dealers.' },
+      { id: 'SCH-2', competitor: 'CoreEdge Hardware', region: 'Central', product: 'MG Advanced', severity: 'High', offer: 'Buy 10 edge gateways, get 1 free unit + co-branded marketing MDF ($2,500).', action: 'Bundle 15 complimentary MG Special telemetry sensors with every 10-unit MG Advanced order.' },
+      { id: 'SCH-3', competitor: 'Stratos Compute', region: 'East', product: 'GTK 500', severity: 'Medium', offer: 'Free rack commissioning & migration engineering valued at $3,500.', action: 'Include regional field engineer onboarding at zero fee for Q4 closures.' },
+      { id: 'SCH-4', competitor: 'VeloWorkstations', region: 'Central', product: 'GTX Basic', severity: 'Low', offer: '3% spot cash discount on immediate proforma settlement.', action: 'Hold list margin; emphasize 63.7% reliability benchmark and 3-yr NBD warranty.' }
+    ];
+
+    /* ==================== APP STATE ==================== */
+    const CURRENCY_RATES = { USD: { sym: '$', rate: 1 }, INR: { sym: '₹', rate: 84 }, EUR: { sym: '€', rate: 0.92 } };
+    const BYOK_PRESETS = {
+      openai: { model: 'gpt-4o-mini', endpoint: 'https://api.openai.com/v1/chat/completions' },
+      gemini: { model: 'gemini-2.5-flash', endpoint: 'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent' },
+      anthropic: { model: 'claude-3-5-sonnet-latest', endpoint: 'https://api.anthropic.com/v1/messages' },
+      openrouter: { model: 'openai/gpt-4o-mini', endpoint: 'https://openrouter.ai/api/v1/chat/completions' },
+      groq: { model: 'llama-3.3-70b-versatile', endpoint: 'https://api.groq.com/openai/v1/chat/completions' },
+      deepseek: { model: 'deepseek-chat', endpoint: 'https://api.deepseek.com/v1/chat/completions' },
+      custom: { model: '', endpoint: '' }
+    };
+
+    const state = {
+      user: null,
+      activeView: 'copilot-builder',
+      studioTab: 'proposal',
+      deckSlide: 0,
+      currency: 'USD',
+      catalog: storage.get('rp_catalog', DEFAULT_CATALOG),
+      slabs: storage.get('rp_slabs', DEFAULT_SLABS),
+      pitches: storage.get('rp_pitches', DEFAULT_PITCHES),
+      quoteLines: [
+        { sku: 'GTX Plus Pro', qty: 15 },
+        { sku: 'MG Advanced', qty: 10 },
+        { sku: 'MG Special', qty: 30 }
+      ],
+      aiProposalNote: '',
+      rfpRows: [],
+      distributors: storage.get('rp_distributors', DEFAULT_DISTRIBUTORS),
+      pipeline: storage.get('rp_pipeline', DEFAULT_PIPELINE),
+      schemes: storage.get('rp_schemes', DEFAULT_SCHEMES),
+      trkRegion: 'ALL',
+      trkStagnantDays: 21,
+      trkVariancePct: 20,
+      distSearch: '',
+      aiBriefNote: '',
+      byok: storage.get('rp_byok', { provider: 'openai', model: 'gpt-4o-mini', endpoint: BYOK_PRESETS.openai.endpoint, apiKey: '', temperature: 0.1 }),
+      pendingUpload: null,
+      resetOtpCode: null,
+      resetTargetEmail: null,
+      charts: { pv: null, stage: null, health: null }
+    };
+
+    /* ==================== FORMATTERS ==================== */
+    function fmtMoney(usdVal, forceUsd) {
+      const c = forceUsd ? CURRENCY_RATES.USD : (CURRENCY_RATES[state.currency] || CURRENCY_RATES.USD);
+      const n = Number(usdVal || 0) * c.rate;
+      if (!isFinite(n)) return c.sym + '0';
+      return c.sym + n.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    }
+
+    function getSlabForQty(qty) {
+      const q = Math.max(0, Number(qty) || 0);
+      for (let i = 0; i < state.slabs.length; i++) {
+        const s = state.slabs[i];
+        if (q >= s.minQty && q <= s.maxQty) return s;
+      }
+      return state.slabs[state.slabs.length - 1] || { tier: 'Standard', minQty: 1, maxQty: 99999, discountPct: 0 };
+    }
+
+    /* ==================== AUTHENTICATION LOGIC ==================== */
+    async function initUsers() {
+      let users = storage.get('rp_users', null);
+      if (!users || !users['babu.edu@gmail.com']) {
+        users = users || {};
+        users['babu.edu@gmail.com'] = {
+          name: 'Babu Chakraborty',
+          email: 'babu.edu@gmail.com',
+          hash: await hashPassword('SalesPro@2026')
+        };
+        storage.set('rp_users', users);
+      }
+      return users;
+    }
+
+    function setAuthTab(tab) {
+      ['login', 'register', 'reset'].forEach(t => {
+        const btn = document.getElementById('tab-' + t);
+        btn.className = 'flex-1 py-2 text-xs font-semibold rounded-lg transition ' +
+          (t === tab ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-900');
+      });
+      document.getElementById('form-login').classList.toggle('hidden', tab !== 'login');
+      document.getElementById('form-register').classList.toggle('hidden', tab !== 'register');
+      document.getElementById('form-reset-wrap').classList.toggle('hidden', tab !== 'reset');
+    }
+
+    function enterWorkspace(user) {
+      state.user = user;
+      storage.set('rp_session', user);
+      document.getElementById('auth-screen').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+      document.getElementById('user-email-display').textContent = user.email;
+      document.getElementById('acc-modal-email').textContent = user.email;
+      const initials = (user.name || user.email).split(/[\s@.]+/).filter(Boolean).slice(0, 2).map(s => s[0].toUpperCase()).join('');
+      document.getElementById('user-avatar').textContent = initials || 'U';
+      updateByokIndicators();
+      switchView(state.activeView);
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    /* ==================== UNIVERSAL BYOK AI CALLER ==================== */
+    function updateByokIndicators() {
+      const hasKey = Boolean(state.byok && state.byok.apiKey && state.byok.apiKey.trim().length > 4);
+      const dot = document.getElementById('byok-dot-side');
+      const lbl = document.getElementById('byok-label-side');
+      const topBadge = document.getElementById('byok-badge-top');
+      if (hasKey) {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
+        lbl.textContent = (state.byok.provider || 'Custom').toUpperCase() + ' · ' + (state.byok.model || 'Custom');
+        topBadge.textContent = 'BYOK: ' + (state.byok.model || state.byok.provider);
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400 shrink-0';
+        lbl.textContent = 'Deterministic Mode';
+        topBadge.textContent = 'BYOK AI Key';
+      }
+    }
+
+    async function callByokAI(systemPrompt, userPrompt) {
+      const cfg = state.byok;
+      if (!cfg || !cfg.apiKey || !cfg.apiKey.trim()) {
+        throw new Error('NO_KEY');
+      }
+      const provider = cfg.provider || 'openai';
+      const model = (cfg.model || '').trim();
+      const apiKey = cfg.apiKey.trim();
+      const temp = Number(cfg.temperature != null ? cfg.temperature : 0.1);
+      let url = (cfg.endpoint || '').trim();
+
+      if (provider === 'gemini') {
+        const ep = url.includes('{model}') ? url.replace('{model}', encodeURIComponent(model || 'gemini-2.5-flash')) : url;
+        const fullUrl = ep + (ep.includes('?') ? '&' : '?') + 'key=' + encodeURIComponent(apiKey);
+        const res = await fetch(fullUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemPrompt }] },
+            contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+            generationConfig: { temperature: temp }
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error((data.error && data.error.message) || ('HTTP ' + res.status));
+        return (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0].text) || '';
+      }
+
+      if (provider === 'anthropic') {
+        const res = await fetch(url || 'https://api.anthropic.com/v1/messages', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-api-key': apiKey,
+            'anthropic-version': '2023-06-01',
+            'anthropic-dangerous-direct-browser-access': 'true'
+          },
+          body: JSON.stringify({
+            model: model || 'claude-3-5-sonnet-latest',
+            max_tokens: 1024,
+            temperature: temp,
+            system: systemPrompt,
+            messages: [{ role: 'user', content: userPrompt }]
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error((data.error && data.error.message) || ('HTTP ' + res.status));
+        return (data.content && data.content[0] && data.content[0].text) || '';
+      }
+
+      // OpenAI / OpenRouter / Groq / DeepSeek / Any Custom OpenAI-Compatible Endpoint
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + apiKey
+        },
+        body: JSON.stringify({
+          model: model,
+          temperature: temp,
+          messages: [
+            { role: 'system', content: systemPrompt },
+            { role: 'user', content: userPrompt }
+          ]
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error((data.error && data.error.message) || ('HTTP ' + res.status));
+      return (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || '';
+    }
+
+    /* ==================== SOFTWARE 1: DETERMINISTIC QUOTE ENGINE ==================== */
+    function computeQuote() {
+      let gross = 0, discount = 0, netSubtotal = 0, totalCost = 0, totalUnits = 0;
+      const rows = state.quoteLines.map((line, idx) => {
+        const prod = state.catalog.find(p => p.sku === line.sku) || state.catalog[0];
+        const qty = Math.max(1, Number(line.qty) || 1);
+        const slab = getSlabForQty(qty);
+        const listPrice = Number(prod.price) || 0;
+        const unitCost = Number(prod.cost) || (listPrice * 0.62);
+        const lineGross = listPrice * qty;
+        const lineDisc = lineGross * (slab.discountPct / 100);
+        const netUnit = listPrice * (1 - slab.discountPct / 100);
+        const lineNet = lineGross - lineDisc;
+        gross += lineGross;
+        discount += lineDisc;
+        netSubtotal += lineNet;
+        totalCost += unitCost * qty;
+        totalUnits += qty;
+        return { idx, sku: prod.sku, series: prod.series, specs: prod.specs, winRate: prod.winRate, qty, listPrice, slab, netUnit, lineNet, lineGross, lineDisc };
+      });
+      const taxPct = Math.max(0, Number(document.getElementById('q-tax').value) || 0);
+      const taxAmt = netSubtotal * (taxPct / 100);
+      const grandTotal = netSubtotal + taxAmt;
+      const blendedDiscPct = gross > 0 ? (discount / gross) * 100 : 0;
+      const grossMarginPct = netSubtotal > 0 ? ((netSubtotal - totalCost) / netSubtotal) * 100 : 0;
+      return {
+        client: document.getElementById('q-client').value.trim() || 'Enterprise Client',
+        contact: document.getElementById('q-contact').value.trim() || 'Executive Sponsor',
+        region: document.getElementById('q-region').value,
+        taxPct,
+        validity: Number(document.getElementById('q-validity').value) || 30,
+        terms: document.getElementById('q-terms').value,
+        rows, gross, discount, netSubtotal, taxAmt, grandTotal, blendedDiscPct, grossMarginPct, totalUnits
+      };
+    }
+
+    function renderQuoteBuilder() {
+      const sel = document.getElementById('add-sku-select');
+      const prevVal = sel.value;
+      sel.innerHTML = state.catalog.map(p => '<option value="' + escapeHtml(p.sku) + '">' + escapeHtml(p.sku) + ' (' + fmtMoney(p.price) + ')</option>').join('');
+      if (prevVal && state.catalog.some(p => p.sku === prevVal)) sel.value = prevVal;
+
+      const q = computeQuote();
+      document.getElementById('kpi-sku-count').textContent = state.catalog.length;
+      document.getElementById('kpi-quote-total').textContent = fmtMoney(q.grandTotal);
+      document.getElementById('kpi-quote-slab-info').textContent = q.totalUnits + ' total units · incl. ' + q.taxPct + '% tax';
+      document.getElementById('kpi-quote-savings').textContent = fmtMoney(q.discount);
+      document.getElementById('kpi-quote-discount-pct').textContent = q.blendedDiscPct.toFixed(1) + '% blended slab discount';
+      document.getElementById('kpi-quote-margin').textContent = q.grossMarginPct.toFixed(1) + '%';
+
+      document.getElementById('sum-gross').textContent = fmtMoney(q.gross);
+      document.getElementById('sum-discount').textContent = '-' + fmtMoney(q.discount);
+      document.getElementById('sum-subtotal').textContent = fmtMoney(q.netSubtotal);
+      document.getElementById('sum-tax-label').textContent = 'Tax / GST (' + q.taxPct + '%)';
+      document.getElementById('sum-tax').textContent = fmtMoney(q.taxAmt);
+      document.getElementById('sum-grand').textContent = fmtMoney(q.grandTotal);
+
+      const tbody = document.getElementById('quote-lines-tbody');
+      if (q.rows.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" class="py-6 text-center text-slate-400">No line items yet. Select a SKU above to add.</td></tr>';
+      } else {
+        tbody.innerHTML = q.rows.map(r => `
+          <tr class="hover:bg-slate-50/80">
+            <td class="py-3 pr-3">
+              <div class="font-semibold text-slate-900">${escapeHtml(r.sku)}</div>
+              <div class="text-[11px] text-slate-500 truncate max-w-[220px]">${escapeHtml(r.specs || r.series)}</div>
+            </td>
+            <td class="py-3 px-2 text-right tabular-nums text-slate-600">${fmtMoney(r.listPrice)}</td>
+            <td class="py-3 px-2 text-center">
+              <input type="number" min="1" max="10000" value="${r.qty}" data-line-qty="${r.idx}" class="w-16 px-2 py-1 text-center text-xs rounded-lg border border-slate-300 tabular-nums" />
+            </td>
+            <td class="py-3 px-2">
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold ${r.slab.discountPct > 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'}">
+                ${escapeHtml(r.slab.tier)} (${r.slab.discountPct}%)
+              </span>
+            </td>
+            <td class="py-3 px-2 text-right tabular-nums font-medium">${fmtMoney(r.netUnit)}</td>
+            <td class="py-3 px-2 text-right tabular-nums font-bold text-slate-900">${fmtMoney(r.lineNet)}</td>
+            <td class="py-3 pl-2 text-right">
+              <button type="button" data-del-line="${r.idx}" class="text-slate-400 hover:text-rose-600 p-1" aria-label="Remove line">&times;</button>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      document.getElementById('slabs-mini-list').innerHTML = state.slabs.map(s => `
+        <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-100">
+          <div>
+            <div class="font-semibold text-slate-800">${escapeHtml(s.tier)}</div>
+            <div class="text-[10px] text-slate-500">${s.minQty} – ${s.maxQty >= 9999 ? '∞' : s.maxQty} units</div>
+          </div>
+          <span class="px-2 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 font-bold tabular-nums">${s.discountPct}% OFF</span>
+        </div>
+      `).join('');
+    }
+
+    function renderProposalAndDeck() {
+      const q = computeQuote();
+      const today = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+      const aiBlock = state.aiProposalNote
+        ? `<div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-200 text-xs text-slate-800 leading-relaxed whitespace-pre-line mb-6"><div class="text-[10px] font-bold uppercase tracking-wider text-indigo-700 mb-1">BYOK AI Executive Positioning (Grounded in Quote Data)</div>${escapeHtml(state.aiProposalNote)}</div>`
+        : '';
+
+      document.getElementById('proposal-render-target').innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-6 mb-6">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-widest text-indigo-600">Commercial Proposal &amp; Technical Quote</div>
+            <h2 class="text-2xl font-bold text-slate-900 mt-1">Prepared for ${escapeHtml(q.client)}</h2>
+            <p class="text-xs text-slate-500 mt-1">Attention: ${escapeHtml(q.contact)} · Region: ${escapeHtml(q.region)} · Date: ${today}</p>
+          </div>
+          <div class="text-right">
+            <div class="text-xs font-semibold text-slate-500">Total Investment (incl. Tax)</div>
+            <div class="text-2xl font-bold text-indigo-600 tabular-nums">${fmtMoney(q.grandTotal)}</div>
+            <div class="text-[11px] text-emerald-600 font-semibold">Includes ${fmtMoney(q.discount)} dealer slab savings</div>
+          </div>
+        </div>
+        ${aiBlock}
+        <div class="mb-6">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">1. Executive Summary</h3>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            This proposal outlines a turnkey ${q.totalUnits}-unit hardware deployment tailored for <strong>${escapeHtml(q.client)}</strong> (${escapeHtml(q.region)} territory). Every SKU price and volume slab discount below is deterministically calculated from our verified catalog and dealer price matrix—delivering <strong>${fmtMoney(q.discount)}</strong> (${q.blendedDiscPct.toFixed(1)}%) in automated volume savings with zero unverified estimates.
+          </p>
+        </div>
+        <div class="mb-6 overflow-x-auto">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">2. Itemized Commercial Schedule</h3>
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-900 text-white">
+                <th class="py-2.5 px-3 rounded-tl-lg">SKU &amp; Specification</th>
+                <th class="py-2.5 px-3 text-right">Qty</th>
+                <th class="py-2.5 px-3 text-right">List Price</th>
+                <th class="py-2.5 px-3">Price Slab</th>
+                <th class="py-2.5 px-3 text-right">Net Unit</th>
+                <th class="py-2.5 px-3 text-right rounded-tr-lg">Line Total</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 border-b border-slate-200">
+              ${q.rows.map(r => `
+                <tr>
+                  <td class="py-2.5 px-3"><div class="font-semibold text-slate-900">${escapeHtml(r.sku)}</div><div class="text-[11px] text-slate-500">${escapeHtml(r.specs || '')}</div></td>
+                  <td class="py-2.5 px-3 text-right tabular-nums">${r.qty}</td>
+                  <td class="py-2.5 px-3 text-right tabular-nums">${fmtMoney(r.listPrice)}</td>
+                  <td class="py-2.5 px-3">${escapeHtml(r.slab.tier)} (${r.slab.discountPct}%)</td>
+                  <td class="py-2.5 px-3 text-right tabular-nums">${fmtMoney(r.netUnit)}</td>
+                  <td class="py-2.5 px-3 text-right tabular-nums font-bold">${fmtMoney(r.lineNet)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+          <div class="mt-4 flex justify-end">
+            <div class="w-full sm:w-72 space-y-1.5 text-xs">
+              <div class="flex justify-between text-slate-600"><span>Gross List Value</span><span class="tabular-nums">${fmtMoney(q.gross)}</span></div>
+              <div class="flex justify-between text-emerald-700 font-medium"><span>Volume Slab Discount</span><span class="tabular-nums">-${fmtMoney(q.discount)}</span></div>
+              <div class="flex justify-between font-semibold text-slate-900"><span>Net Subtotal</span><span class="tabular-nums">${fmtMoney(q.netSubtotal)}</span></div>
+              <div class="flex justify-between text-slate-600"><span>Tax / GST (${q.taxPct}%)</span><span class="tabular-nums">${fmtMoney(q.taxAmt)}</span></div>
+              <div class="flex justify-between text-sm font-bold text-indigo-700 pt-2 border-t border-slate-200"><span>Grand Total</span><span class="tabular-nums">${fmtMoney(q.grandTotal)}</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-slate-200 text-xs">
+          <div class="p-4 rounded-xl bg-slate-50">
+            <div class="font-bold text-slate-900 mb-1.5">3. Commercial Terms &amp; Validity</div>
+            <ul class="space-y-1 text-slate-600 list-disc pl-4">
+              <li>Payment Terms: <strong>${escapeHtml(q.terms)}</strong></li>
+              <li>Quote Validity: <strong>${q.validity} calendar days</strong> from ${today}</li>
+              <li>Fulfillment: Regional dispatch from ${escapeHtml(q.region)} hub within 5–7 business days</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50">
+            <div class="font-bold text-slate-900 mb-1.5">4. Proven Track Record (Past Winning Pitches)</div>
+            <ul class="space-y-1 text-slate-600 list-disc pl-4">
+              ${state.pitches.slice(0, 2).map(p => '<li><strong>' + escapeHtml(p.title) + ':</strong> ' + escapeHtml(p.summary) + '</li>').join('')}
+            </ul>
+          </div>
+        </div>
+      `;
+
+      // Render Key-Account Deck Slide
+      const slides = [
+        {
+          kicker: 'Slide 1 of 6 · Executive Cover',
+          html: `<div class="max-w-2xl"><div class="inline-block px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-semibold mb-4">Key-Account Proposal Deck</div><h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-4">${escapeHtml(q.client)} — Enterprise Infrastructure Upgrade</h2><p class="text-slate-300 text-sm sm:text-base">Prepared for ${escapeHtml(q.contact)} · ${escapeHtml(q.region)} Territory · ${today}</p></div>`
+        },
+        {
+          kicker: 'Slide 2 of 6 · Strategic Objectives',
+          html: `<h3 class="text-2xl font-bold mb-5">Business Priorities &amp; Deployment Scope</h3><div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs"><div class="p-4 rounded-xl bg-white/5 border border-white/10"><div class="text-indigo-300 font-bold mb-1">Zero-Downtime Scale</div><p class="text-slate-300">Deploy ${q.totalUnits} enterprise units across ${escapeHtml(q.region)} operations with standardized SLAs.</p></div><div class="p-4 rounded-xl bg-white/5 border border-white/10"><div class="text-emerald-300 font-bold mb-1">Slab-Optimized TCO</div><p class="text-slate-300">Capture ${q.blendedDiscPct.toFixed(1)}% blended volume discount (${fmtMoney(q.discount)} immediate savings).</p></div><div class="p-4 rounded-xl bg-white/5 border border-white/10"><div class="text-sky-300 font-bold mb-1">Rapid Commissioning</div><p class="text-slate-300">Zero-touch provisioning reduces multi-site rollout from weeks to days.</p></div></div>`
+        },
+        {
+          kicker: 'Slide 3 of 6 · Recommended SKU Architecture',
+          html: `<h3 class="text-2xl font-bold mb-4">Proposed Product Mix</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">${q.rows.map(r => `<div class="p-4 rounded-xl bg-white/5 border border-white/10 flex justify-between items-start gap-3"><div><div class="font-bold text-white text-sm">${escapeHtml(r.sku)} × ${r.qty}</div><div class="text-slate-400 mt-1">${escapeHtml(r.specs || '')}</div></div><div class="text-right shrink-0 font-bold text-emerald-400 tabular-nums">${fmtMoney(r.lineNet)}</div></div>`).join('')}</div>`
+        },
+        {
+          kicker: 'Slide 4 of 6 · Commercial Investment',
+          html: `<h3 class="text-2xl font-bold mb-5">Transparent Pricing &amp; Slab Savings</h3><div class="grid grid-cols-2 sm:grid-cols-4 gap-4"><div class="p-4 rounded-xl bg-white/5"><div class="text-xs text-slate-400">List Value</div><div class="text-xl font-bold tabular-nums mt-1">${fmtMoney(q.gross)}</div></div><div class="p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/30"><div class="text-xs text-emerald-300">Slab Savings</div><div class="text-xl font-bold text-emerald-300 tabular-nums mt-1">-${fmtMoney(q.discount)}</div></div><div class="p-4 rounded-xl bg-white/5"><div class="text-xs text-slate-400">Tax (${q.taxPct}%)</div><div class="text-xl font-bold tabular-nums mt-1">${fmtMoney(q.taxAmt)}</div></div><div class="p-4 rounded-xl bg-indigo-500/25 border border-indigo-400/40"><div class="text-xs text-indigo-200">Grand Total</div><div class="text-xl font-bold text-white tabular-nums mt-1">${fmtMoney(q.grandTotal)}</div></div></div>`
+        },
+        {
+          kicker: 'Slide 5 of 6 · Proven Win Track Record',
+          html: `<h3 class="text-2xl font-bold mb-4">Reference Deployments &amp; Win Benchmarks</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">${state.pitches.slice(0, 4).map(p => `<div class="p-4 rounded-xl bg-white/5 border border-white/10"><div class="font-bold text-indigo-300 mb-1">${escapeHtml(p.title)}</div><p class="text-slate-300 leading-relaxed">${escapeHtml(p.summary)}</p></div>`).join('')}</div>`
+        },
+        {
+          kicker: 'Slide 6 of 6 · Implementation & Next Steps',
+          html: `<h3 class="text-2xl font-bold mb-5">30-Day Execution Roadmap</h3><div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs"><div class="p-4 rounded-xl bg-white/5 border border-white/10"><div class="text-indigo-400 font-bold mb-1">Week 1 · Sign-Off</div><p class="text-slate-300">PO confirmation under ${escapeHtml(q.terms)} terms (valid ${q.validity} days).</p></div><div class="p-4 rounded-xl bg-white/5 border border-white/10"><div class="text-emerald-400 font-bold mb-1">Week 2 · Dispatch</div><p class="text-slate-300">Regional fulfillment from ${escapeHtml(q.region)} warehouse with pre-imaged firmware.</p></div><div class="p-4 rounded-xl bg-white/5 border border-white/10"><div class="text-sky-400 font-bold mb-1">Weeks 3–4 · Go-Live</div><p class="text-slate-300">Commissioning sign-off and activation of 24x7 enterprise SLA coverage.</p></div></div>`
+        }
+      ];
+      state.deckSlide = Math.max(0, Math.min(slides.length - 1, state.deckSlide));
+      document.getElementById('deck-slide-kicker').textContent = slides[state.deckSlide].kicker;
+      document.getElementById('deck-client-badge').textContent = q.client;
+      document.getElementById('deck-slide-body').innerHTML = slides[state.deckSlide].html;
+      document.getElementById('deck-dots').innerHTML = slides.map((_, i) =>
+        `<button type="button" data-deck-goto="${i}" class="w-2.5 h-2.5 rounded-full transition ${i === state.deckSlide ? 'bg-indigo-400 scale-110' : 'bg-white/25 hover:bg-white/50'}" aria-label="Slide ${i + 1}"></button>`
+      ).join('');
+    }
+
+    function generateRfpMatrix() {
+      const q = computeQuote();
+      const raw = document.getElementById('rfp-input-questions').value.split('\n').map(l => l.trim()).filter(Boolean);
+      state.rfpRows = raw.map((question, i) => {
+        const lower = question.toLowerCase();
+        let status = 'Compliant', response = '', source = 'Verified Catalog & Slabs';
+        if (lower.includes('price') || lower.includes('volume') || lower.includes('discount') || lower.includes('slab') || lower.includes('cost')) {
+          const gold = state.slabs.find(s => s.minQty >= 25) || state.slabs[state.slabs.length - 1];
+          response = `Confirmed. Orders of ${gold.minQty}+ units qualify for ${gold.tier} (${gold.discountPct}% discount). Current configured quote totals ${fmtMoney(q.grandTotal)} (${q.blendedDiscPct.toFixed(1)}% blended savings across ${q.totalUnits} units).`;
+          source = 'Dealer Price Slabs Table';
+        } else if (lower.includes('win') || lower.includes('track') || lower.includes('reliability') || lower.includes('gtx') || lower.includes('mg')) {
+          response = `Verified from Maven Analytics / Kaggle CRM dataset benchmarks: MG Special achieves 64.8% win rate, GTX Plus Pro 64.3%, and GTX Basic 63.7%. ${state.pitches[0] ? state.pitches[0].summary : ''}`;
+          source = 'Kaggle CRM Benchmarks & Pitches';
+        } else if (lower.includes('payment') || lower.includes('validity') || lower.includes('warranty') || lower.includes('sla') || lower.includes('term')) {
+          response = `Standard commercial terms: ${q.terms}, quote valid for ${q.validity} days. Hardware carries 3-yr NBD to 5-yr 24x7 SLA depending on SKU tier (GTX Plus Pro & GTK 500 include mission-critical SLA).`;
+          source = 'Commercial Terms & SKU Specs';
+        } else if (lower.includes('gtk') || lower.includes('cluster') || lower.includes('scale') || lower.includes('rack')) {
+          const gtk = state.catalog.find(p => p.sku.toLowerCase().includes('gtk'));
+          response = gtk
+            ? `Yes. ${gtk.sku} (List: ${fmtMoney(gtk.price)}) supports high-density compute clusters (${gtk.specs}) and qualifies for up to ${state.slabs[state.slabs.length - 1].discountPct}% Platinum slab pricing.`
+            : `Yes. Our catalog supports multi-node scaling with automated volume slabs up to ${state.slabs[state.slabs.length - 1].discountPct}% off.`;
+          source = 'Product Catalog (GTK 500)';
+        } else {
+          const matchedProd = state.catalog.find(p => lower.includes(p.sku.toLowerCase()));
+          if (matchedProd) {
+            response = `${matchedProd.sku} (${fmtMoney(matchedProd.price)} list): ${matchedProd.specs}`;
+            source = 'Catalog SKU: ' + matchedProd.sku;
+          } else {
+            status = 'Clarification';
+            response = `Supported via modular ${q.region} deployment (${state.catalog.length} verified SKUs available). Exact specification sign-off will be attached during final technical review.`;
+            source = 'Standard Delivery Scope';
+          }
+        }
+        return { num: i + 1, question, status, response, source };
+      });
+      renderRfpMatrix();
+    }
+
+    function renderRfpMatrix() {
+      const tbody = document.getElementById('rfp-matrix-tbody');
+      tbody.innerHTML = state.rfpRows.map(r => `
+        <tr class="hover:bg-slate-50/70 align-top">
+          <td class="py-3 pr-3 font-bold text-slate-500">${r.num}</td>
+          <td class="py-3 px-2 font-medium text-slate-900">${escapeHtml(r.question)}</td>
+          <td class="py-3 px-2">
+            <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold ${r.status === 'Compliant' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}">${escapeHtml(r.status)}</span>
+          </td>
+          <td class="py-3 px-2 text-slate-700 leading-relaxed">${escapeHtml(r.response)}</td>
+          <td class="py-3 pl-2 text-[11px] font-mono text-indigo-700">${escapeHtml(r.source)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderCatalogDataView() {
+      document.getElementById('slabs-edit-tbody').innerHTML = state.slabs.map((s, idx) => `
+        <tr>
+          <td class="py-2 pr-3 font-semibold text-slate-800">${escapeHtml(s.tier)}</td>
+          <td class="py-2 px-2"><input type="number" min="1" value="${s.minQty}" data-slab-field="minQty" data-slab-idx="${idx}" class="w-20 px-2 py-1 rounded-lg border border-slate-300 tabular-nums" /></td>
+          <td class="py-2 px-2"><input type="number" min="1" value="${s.maxQty}" data-slab-field="maxQty" data-slab-idx="${idx}" class="w-24 px-2 py-1 rounded-lg border border-slate-300 tabular-nums" /></td>
+          <td class="py-2 px-2"><input type="number" min="0" max="60" step="0.5" value="${s.discountPct}" data-slab-field="discountPct" data-slab-idx="${idx}" class="w-20 px-2 py-1 rounded-lg border border-slate-300 tabular-nums" /></td>
+        </tr>
+      `).join('');
+
+      document.getElementById('catalog-table-tbody').innerHTML = state.catalog.map(p => `
+        <tr class="hover:bg-slate-50/70">
+          <td class="py-2.5 pr-3 font-bold text-slate-900">${escapeHtml(p.sku)}</td>
+          <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-semibold text-[11px]">${escapeHtml(p.series || 'STD')}</span></td>
+          <td class="py-2.5 px-2 text-right tabular-nums font-semibold">${fmtMoney(p.price, true)}</td>
+          <td class="py-2.5 px-2 text-right tabular-nums text-slate-500">${fmtMoney(p.cost || p.price * 0.62, true)}</td>
+          <td class="py-2.5 px-2 text-right tabular-nums text-emerald-700 font-semibold">${p.winRate ? Number(p.winRate).toFixed(1) + '%' : '—'}</td>
+          <td class="py-2.5 pl-2 text-slate-600">${escapeHtml(p.specs || '')}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('pitches-grid').innerHTML = state.pitches.map(p => `
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-indigo-600">${escapeHtml(p.segment)}</div>
+          <div class="text-xs font-bold text-slate-900 mt-1">${escapeHtml(p.title)}</div>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${escapeHtml(p.summary)}</p>
+        </div>
+      `).join('');
+    }
+
+    /* ==================== SOFTWARE 2: DETERMINISTIC DISTRIBUTOR & PIPELINE ENGINE ==================== */
+    function computeTrackerMetrics() {
+      const reg = state.trkRegion;
+      const varLimit = state.trkVariancePct;
+      const stagLimit = state.trkStagnantDays;
+
+      const dists = state.distributors
+        .filter(d => reg === 'ALL' || d.region === reg)
+        .map(d => {
+          const primary = Number(d.primarySales) || 0;
+          const secondary = Number(d.secondarySales) || 0;
+          const variancePct = primary > 0 ? ((primary - secondary) / primary) * 100 : 0;
+          const credit = Number(d.creditDays) || 30;
+          // Deterministic Health Score (0-100)
+          const varPenalty = Math.min(45, Math.abs(variancePct) * 1.4);
+          const creditPenalty = Math.max(0, (credit - 30) * 0.9);
+          const healthScore = Math.max(15, Math.min(100, Math.round(100 - varPenalty - creditPenalty)));
+          let flag = 'Healthy';
+          if (variancePct >= varLimit) flag = 'Channel Stuffing';
+          else if (variancePct <= -varLimit) flag = 'Stockout Risk';
+          else if (healthScore < 65) flag = 'Credit Watch';
+          return Object.assign({}, d, { variancePct, healthScore, flag, isAtRisk: flag !== 'Healthy' });
+        });
+
+      const pipes = state.pipeline
+        .filter(p => reg === 'ALL' || p.region === reg)
+        .map(p => {
+          const isOpen = p.stage === 'Prospecting' || p.stage === 'Engaging';
+          const isStagnant = isOpen && Number(p.daysInStage) >= stagLimit;
+          return Object.assign({}, p, { isOpen, isStagnant });
+        });
+
+      const schemes = state.schemes.filter(s => reg === 'ALL' || s.region === reg);
+
+      const totPrimary = dists.reduce((a, d) => a + (Number(d.primarySales) || 0), 0);
+      const totSecondary = dists.reduce((a, d) => a + (Number(d.secondarySales) || 0), 0);
+      const netVarPct = totPrimary > 0 ? ((totPrimary - totSecondary) / totPrimary) * 100 : 0;
+      const atRiskDists = dists.filter(d => d.isAtRisk);
+      const stagnantDeals = pipes.filter(p => p.isStagnant);
+      const stagnantVal = stagnantDeals.reduce((a, p) => a + (Number(p.value) || 0), 0);
+      const highSchemes = schemes.filter(s => s.severity === 'High');
+
+      return { dists, pipes, schemes, totPrimary, totSecondary, netVarPct, atRiskDists, stagnantDeals, stagnantVal, highSchemes };
+    }
+
+    function renderTrackerAll() {
+      const m = computeTrackerMetrics();
+      document.getElementById('lbl-stagnant-days').textContent = state.trkStagnantDays;
+      document.getElementById('lbl-var-pct').textContent = state.trkVariancePct;
+
+      document.getElementById('trk-kpi-variance').textContent = (m.netVarPct >= 0 ? '+' : '') + m.netVarPct.toFixed(1) + '%';
+      document.getElementById('trk-kpi-pv-sub').textContent = fmtMoney(m.totPrimary, true) + ' in vs. ' + fmtMoney(m.totSecondary, true) + ' out';
+      document.getElementById('trk-kpi-risk-dealers').textContent = m.atRiskDists.length + ' / ' + m.dists.length;
+      document.getElementById('trk-kpi-stagnant-val').textContent = fmtMoney(m.stagnantVal, true);
+      document.getElementById('trk-kpi-stagnant-cnt').textContent = m.stagnantDeals.length + ' deals stalled (' + state.trkStagnantDays + '+ days)';
+      document.getElementById('trk-kpi-schemes').textContent = m.schemes.length;
+      document.getElementById('trk-kpi-high-schemes').textContent = m.highSchemes.length + ' high-severity alerts';
+
+      // Render Distributor Table
+      const qSearch = (state.distSearch || '').toLowerCase();
+      const filteredDists = m.dists.filter(d => !qSearch || d.name.toLowerCase().includes(qSearch) || d.region.toLowerCase().includes(qSearch));
+      document.getElementById('dist-table-tbody').innerHTML = filteredDists.map(d => {
+        const badge = d.flag === 'Channel Stuffing'
+          ? 'bg-rose-50 text-rose-700 border border-rose-200'
+          : d.flag === 'Stockout Risk'
+            ? 'bg-amber-50 text-amber-700 border border-amber-200'
+            : d.flag === 'Credit Watch'
+              ? 'bg-orange-50 text-orange-700 border border-orange-200'
+              : 'bg-emerald-50 text-emerald-700 border border-emerald-200';
+        return `
+          <tr class="hover:bg-slate-50/70">
+            <td class="py-3 pr-3 font-semibold text-slate-900">${escapeHtml(d.name)} <span class="text-[10px] text-slate-400 font-mono">${escapeHtml(d.id || '')}</span></td>
+            <td class="py-3 px-2">${escapeHtml(d.region)}</td>
+            <td class="py-3 px-2 text-right tabular-nums">${fmtMoney(d.primarySales, true)}</td>
+            <td class="py-3 px-2 text-right tabular-nums">${fmtMoney(d.secondarySales, true)}</td>
+            <td class="py-3 px-2 text-right tabular-nums font-bold ${Math.abs(d.variancePct) >= state.trkVariancePct ? 'text-rose-600' : 'text-slate-700'}">${d.variancePct >= 0 ? '+' : ''}${d.variancePct.toFixed(1)}%</td>
+            <td class="py-3 px-2 text-right tabular-nums">${d.creditDays}d</td>
+            <td class="py-3 px-2 text-right tabular-nums font-bold ${d.healthScore < 65 ? 'text-rose-600' : 'text-emerald-700'}">${d.healthScore}/100</td>
+            <td class="py-3 pl-2"><span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold ${badge}">${escapeHtml(d.flag)}</span></td>
+          </tr>
+        `;
+      }).join('') || '<tr><td colspan="8" class="py-6 text-center text-slate-400">No distributors match the current filter.</td></tr>';
+
+      // Render Pipeline Table
+      document.getElementById('pipe-table-tbody').innerHTML = m.pipes.map(p => `
+        <tr class="hover:bg-slate-50/70">
+          <td class="py-3 pr-3 font-semibold text-slate-900">${escapeHtml(p.account)}</td>
+          <td class="py-3 px-2 text-slate-600">${escapeHtml(p.agent)}</td>
+          <td class="py-3 px-2">${escapeHtml(p.region)}</td>
+          <td class="py-3 px-2 font-medium">${escapeHtml(p.product)}</td>
+          <td class="py-3 px-2"><span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-semibold">${escapeHtml(p.stage)}</span></td>
+          <td class="py-3 px-2 text-right tabular-nums font-semibold">${fmtMoney(p.value, true)}</td>
+          <td class="py-3 px-2 text-right tabular-nums ${p.isStagnant ? 'text-rose-600 font-bold' : 'text-slate-600'}">${p.daysInStage}d</td>
+          <td class="py-3 pl-2">
+            ${p.isStagnant
+              ? '<span class="px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-bold">Stagnant · Escalate</span>'
+              : p.stage === 'Won'
+                ? '<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold">Closed Won</span>'
+                : p.stage === 'Lost'
+                  ? '<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 text-[10px] font-semibold">Closed Lost</span>'
+                  : '<span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-semibold">On Track</span>'}
+          </td>
+        </tr>
+      `).join('');
+
+      // Render Schemes
+      document.getElementById('schemes-list').innerHTML = m.schemes.map(s => {
+        const sevCls = s.severity === 'High' ? 'bg-rose-100 text-rose-800' : s.severity === 'Medium' ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-700';
+        return `
+          <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/50 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-bold text-slate-900 text-xs">${escapeHtml(s.competitor)} <span class="text-slate-400 font-normal">· ${escapeHtml(s.region)}</span></div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${sevCls}">${escapeHtml(s.severity)}</span>
+            </div>
+            <div class="text-[11px] font-semibold text-indigo-700">Affected: ${escapeHtml(s.product)}</div>
+            <p class="text-xs text-slate-700"><strong>Offer:</strong> ${escapeHtml(s.offer)}</p>
+            <p class="text-xs text-emerald-800 bg-emerald-50/80 p-2 rounded-lg border border-emerald-100"><strong>Counter-Move:</strong> ${escapeHtml(s.action)}</p>
+          </div>
+        `;
+      }).join('');
+
+      renderTrackerCharts(m);
+      renderMondayBrief(m);
+    }
+
+    function renderTrackerCharts(m) {
+      if (!window.Chart) return;
+      // Only build charts if dashboard canvas is present
+      const ctxPv = document.getElementById('chart-primary-secondary');
+      const ctxStage = document.getElementById('chart-pipeline-stage');
+      const ctxHealth = document.getElementById('chart-dealer-health');
+      if (!ctxPv || !ctxStage || !ctxHealth) return;
+
+      if (state.charts.pv) state.charts.pv.destroy();
+      if (state.charts.stage) state.charts.stage.destroy();
+      if (state.charts.health) state.charts.health.destroy();
+
+      const scaleFactor = state.trkRegion === 'ALL' ? 1 : (m.totPrimary / 1099000 || 0.33);
+      const trendLabels = WEEKLY_TREND_BASE.map(w => w.week);
+      const trendPrimary = WEEKLY_TREND_BASE.map((w, i) => i === 3 ? m.totPrimary : Math.round(w.primary * scaleFactor));
+      const trendSecondary = WEEKLY_TREND_BASE.map((w, i) => i === 3 ? m.totSecondary : Math.round(w.secondary * scaleFactor));
+
+      state.charts.pv = new Chart(ctxPv, {
+        type: 'bar',
+        data: {
+          labels: trendLabels,
+          datasets: [
+            { label: 'Primary Sales (Sell-In)', data: trendPrimary, backgroundColor: '#4f46e5', borderRadius: 6 },
+            { label: 'Secondary Sales (Offtake)', data: trendSecondary, backgroundColor: '#10b981', borderRadius: 6 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } } },
+          scales: { y: { beginAtZero: true, ticks: { callback: v => '$' + (v / 1000).toFixed(0) + 'k' } } }
+        }
+      });
+
+      const stages = ['Prospecting', 'Engaging', 'Won', 'Lost'];
+      const stageVals = stages.map(st => m.pipes.filter(p => p.stage === st).reduce((a, p) => a + (Number(p.value) || 0), 0));
+      state.charts.stage = new Chart(ctxStage, {
+        type: 'doughnut',
+        data: {
+          labels: stages,
+          datasets: [{ data: stageVals, backgroundColor: ['#6366f1', '#f59e0b', '#10b981', '#94a3b8'], borderWidth: 0 }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '64%',
+          plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } } }
+        }
+      });
+
+      state.charts.health = new Chart(ctxHealth, {
+        type: 'bar',
+        data: {
+          labels: m.dists.map(d => d.name.split(' ').slice(0, 2).join(' ')),
+          datasets: [{
+            label: 'Health Score (0–100)',
+            data: m.dists.map(d => d.healthScore),
+            backgroundColor: m.dists.map(d => d.healthScore < 65 ? '#e11d48' : d.healthScore < 80 ? '#f59e0b' : '#10b981'),
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { y: { min: 0, max: 100 } }
+        }
+      });
+    }
+
+    function renderMondayBrief(m) {
+      const today = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+      const aiSection = state.aiBriefNote
+        ? `<div class="p-4 rounded-xl bg-indigo-50/80 border border-indigo-200 text-xs text-slate-800 leading-relaxed whitespace-pre-line mb-5"><div class="text-[10px] font-bold uppercase tracking-wider text-indigo-700 mb-1">BYOK AI Executive Synthesis (Strictly Grounded)</div>${escapeHtml(state.aiBriefNote)}</div>`
+        : '';
+
+      document.getElementById('monday-brief-render').innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-4 border-b-2 border-slate-900 pb-4 mb-5">
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-widest text-emerald-700">1-Page Monday Morning Leadership Brief</div>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Channel Health, Pipeline Risk &amp; Competitor Intelligence</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Scope: ${state.trkRegion === 'ALL' ? 'All Regional Offices (Central, East, West)' : state.trkRegion + ' Region'} · Generated: ${today}</p>
+          </div>
+          <div class="text-right text-xs">
+            <div class="font-bold text-slate-900">Net Sell-In vs. Offtake Gap</div>
+            <div class="text-xl font-bold tabular-nums ${Math.abs(m.netVarPct) >= state.trkVariancePct ? 'text-rose-600' : 'text-emerald-700'}">${m.netVarPct >= 0 ? '+' : ''}${m.netVarPct.toFixed(1)}%</div>
+          </div>
+        </div>
+        ${aiSection}
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6 text-xs">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="text-slate-500 text-[10px] uppercase font-bold">Primary Billing</div><div class="text-base font-bold tabular-nums mt-0.5">${fmtMoney(m.totPrimary, true)}</div></div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="text-slate-500 text-[10px] uppercase font-bold">Secondary Offtake</div><div class="text-base font-bold tabular-nums mt-0.5">${fmtMoney(m.totSecondary, true)}</div></div>
+          <div class="p-3 rounded-xl bg-rose-50 border border-rose-200"><div class="text-rose-700 text-[10px] uppercase font-bold">At-Risk Dealers</div><div class="text-base font-bold text-rose-700 tabular-nums mt-0.5">${m.atRiskDists.length} Accounts</div></div>
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200"><div class="text-amber-800 text-[10px] uppercase font-bold">Stagnant Pipeline</div><div class="text-base font-bold text-amber-800 tabular-nums mt-0.5">${fmtMoney(m.stagnantVal, true)}</div></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5 text-xs">
+          <div>
+            <h3 class="font-bold text-slate-900 uppercase tracking-wider text-[11px] mb-2">1. Priority At-Risk Distributors (&gt;${state.trkVariancePct}% Variance / Credit)</h3>
+            <ul class="space-y-2">
+              ${m.atRiskDists.slice(0, 5).map(d => `
+                <li class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2">
+                  <div><span class="font-bold text-slate-900">${escapeHtml(d.name)}</span> (${escapeHtml(d.region)})<div class="text-[11px] text-slate-500">${escapeHtml(d.flag)} · Credit ${d.creditDays}d · Health ${d.healthScore}/100</div></div>
+                  <span class="font-bold tabular-nums text-rose-600 shrink-0">${d.variancePct >= 0 ? '+' : ''}${d.variancePct.toFixed(1)}%</span>
+                </li>
+              `).join('') || '<li class="text-slate-500">All distributors within healthy variance bounds.</li>'}
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-bold text-slate-900 uppercase tracking-wider text-[11px] mb-2">2. Stagnant Deals Requiring Escalation (${state.trkStagnantDays}+ Days)</h3>
+            <ul class="space-y-2">
+              ${m.stagnantDeals.slice(0, 5).map(p => `
+                <li class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2">
+                  <div><span class="font-bold text-slate-900">${escapeHtml(p.account)}</span> — ${escapeHtml(p.product)}<div class="text-[11px] text-slate-500">Owner: ${escapeHtml(p.agent)} (${escapeHtml(p.region)}) · ${p.daysInStage} days in ${escapeHtml(p.stage)}</div></div>
+                  <span class="font-bold tabular-nums text-amber-700 shrink-0">${fmtMoney(p.value, true)}</span>
+                </li>
+              `).join('') || '<li class="text-slate-500">No stagnant deals detected above threshold.</li>'}
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-slate-200 text-xs">
+          <h3 class="font-bold text-slate-900 uppercase tracking-wider text-[11px] mb-2">3. Competitor Scheme Alerts &amp; Recommended Monday Counter-Actions</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${m.schemes.map(s => `
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                <div class="flex justify-between font-bold text-slate-900"><span>${escapeHtml(s.competitor)} (${escapeHtml(s.region)})</span><span class="${s.severity === 'High' ? 'text-rose-600' : 'text-amber-600'}">${escapeHtml(s.severity)}</span></div>
+                <div class="text-slate-600 mt-1">${escapeHtml(s.offer)}</div>
+                <div class="text-emerald-800 font-medium mt-1">Action: ${escapeHtml(s.action)}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==================== EXPORTS & DOWNLOADS ==================== */
+    function downloadBlob(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 200);
+    }
+
+    function exportQuoteExcel() {
+      if (!window.XLSX) return showToast('Excel library loading, please retry.', 'warn');
+      const q = computeQuote();
+      const wb = XLSX.utils.book_new();
+      const summaryRows = [
+        ['RevenuePilot AI — Deterministic Commercial Quote'],
+        ['Client', q.client], ['Contact', q.contact], ['Region', q.region],
+        ['Payment Terms', q.terms], ['Validity (Days)', q.validity],
+        ['Gross List Value', q.gross], ['Slab Discount', q.discount],
+        ['Net Subtotal', q.netSubtotal], ['Tax (' + q.taxPct + '%)', q.taxAmt], ['Grand Total', q.grandTotal]
+      ];
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(summaryRows), 'Quote Summary');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(q.rows.map(r => ({
+        SKU: r.sku, Series: r.series, Qty: r.qty, List_Price_USD: r.listPrice,
+        Applied_Slab: r.slab.tier, Discount_Pct: r.slab.discountPct, Net_Unit_USD: Number(r.netUnit.toFixed(2)), Line_Total_USD: Number(r.lineNet.toFixed(2))
+      }))), 'Line Items');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.slabs), 'Dealer Price Slabs');
+      if (state.rfpRows.length) XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.rfpRows), 'RFP Matrix');
+      XLSX.writeFile(wb, 'RevenuePilot_Quote_' + q.client.replace(/[^a-z0-9]/gi, '_') + '.xlsx');
+      showToast('Downloaded multi-sheet Quote Excel workbook.', 'success');
+    }
+
+    function exportTrackerExcel() {
+      if (!window.XLSX) return showToast('Excel library loading, please retry.', 'warn');
+      const m = computeTrackerMetrics();
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(m.dists.map(d => ({
+        ID: d.id, Distributor: d.name, Region: d.region, Primary_Sales: d.primarySales,
+        Secondary_Sales: d.secondarySales, Variance_Pct: Number(d.variancePct.toFixed(2)),
+        Credit_Days: d.creditDays, Health_Score: d.healthScore, Status_Flag: d.flag
+      }))), 'Primary vs Secondary');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(m.pipes.map(p => ({
+        ID: p.id, Account: p.account, Sales_Agent: p.agent, Region: p.region,
+        Product: p.product, Stage: p.stage, Value_USD: p.value, Days_In_Stage: p.daysInStage, Stagnant_Flag: p.isStagnant ? 'YES' : 'NO'
+      }))), 'CRM Pipeline');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(m.schemes), 'Competitor Schemes');
+      XLSX.writeFile(wb, 'RevenuePilot_Distributor_Pipeline_Report.xlsx');
+      showToast('Downloaded multi-sheet Distributor & Pipeline Excel workbook.', 'success');
+    }
+
+    function downloadSampleTemplates() {
+      if (!window.XLSX) return showToast('Excel library loading, please retry.', 'warn');
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(DEFAULT_CATALOG), 'Product_Catalog');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(DEFAULT_SLABS), 'Dealer_Price_Slabs');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(DEFAULT_DISTRIBUTORS), 'Distributor_Sales');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(DEFAULT_PIPELINE), 'CRM_Pipeline');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(DEFAULT_SCHEMES), 'Competitor_Schemes');
+      XLSX.writeFile(wb, 'RevenuePilot_Kaggle_Sample_Templates.xlsx');
+      showToast('Downloaded multi-sheet Kaggle sample templates (.xlsx).', 'success');
+    }
+
+    function toCsv(rows) {
+      if (!rows || !rows.length) return '';
+      const keys = Object.keys(rows[0]);
+      const esc = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+      return [keys.map(esc).join(','), ...rows.map(r => keys.map(k => esc(r[k])).join(','))].join('\n');
+    }
+
+    /* ==================== UNIVERSAL FILE PARSER ==================== */
+    function pickField(obj, candidates, fallback) {
+      const keys = Object.keys(obj);
+      for (const c of candidates) {
+        const hit = keys.find(k => k.toLowerCase().replace(/[^a-z0-9]/g, '').includes(c));
+        if (hit && obj[hit] !== undefined && obj[hit] !== '') return obj[hit];
+      }
+      return fallback;
+    }
+
+    function handleFileSelection(file) {
+      if (!file) return;
+      const ext = file.name.split('.').pop().toLowerCase();
+      const target = document.getElementById('upload-target').value;
+      const reader = new FileReader();
+
+      if (ext === 'json') {
+        reader.onload = e => {
+          try {
+            const parsed = JSON.parse(e.target.result);
+            const rows = Array.isArray(parsed) ? parsed : [parsed];
+            setPendingUpload(target, rows, file.name);
+          } catch (err) { showToast('Invalid JSON file: ' + err.message, 'error'); }
+        };
+        reader.readAsText(file);
+      } else if (ext === 'txt' && target === 'rfp') {
+        reader.onload = e => {
+          const lines = e.target.result.split('\n').map(l => l.trim()).filter(Boolean);
+          setPendingUpload('rfp', lines.map((q, i) => ({ '#': i + 1, question: q })), file.name);
+        };
+        reader.readAsText(file);
+      } else {
+        reader.onload = e => {
+          try {
+            const wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
+            const firstSheet = wb.Sheets[wb.SheetNames[0]];
+            const rows = XLSX.utils.sheet_to_json(firstSheet, { defval: '' });
+            if (!rows.length) return showToast('Uploaded file appears empty.', 'warn');
+            setPendingUpload(target, rows, file.name);
+          } catch (err) { showToast('Could not parse file: ' + err.message, 'error'); }
+        };
+        reader.readAsArrayBuffer(file);
+      }
+    }
+
+    function setPendingUpload(target, rows, filename) {
+      state.pendingUpload = { target, rows, filename };
+      const box = document.getElementById('upload-preview-box');
+      box.classList.remove('hidden');
+      document.getElementById('upload-preview-title').textContent = 'Parsed ' + rows.length + ' rows from "' + filename + '"';
+      document.getElementById('upload-preview-cols').textContent = 'Detected columns: ' + Object.keys(rows[0] || {}).join(', ');
+      document.getElementById('btn-commit-upload').disabled = false;
+    }
+
+    function commitUpload() {
+      if (!state.pendingUpload) return;
+      const { target, rows } = state.pendingUpload;
+      if (target === 'catalog') {
+        state.catalog = rows.map((r, i) => ({
+          sku: String(pickField(r, ['sku', 'product', 'name', 'item'], 'SKU-' + (i + 1))),
+          series: String(pickField(r, ['series', 'category', 'brand', 'line'], 'Custom')),
+          price: Number(String(pickField(r, ['price', 'rate', 'mrp', 'list'], 100)).replace(/[^0-9.-]/g, '')) || 100,
+          cost: Number(String(pickField(r, ['cost', 'cogs'], 0)).replace(/[^0-9.-]/g, '')) || 0,
+          winRate: Number(String(pickField(r, ['win', 'conversion'], 60)).replace(/[^0-9.-]/g, '')) || 60,
+          specs: String(pickField(r, ['spec', 'desc', 'detail'], 'Imported custom catalog SKU'))
+        }));
+        storage.set('rp_catalog', state.catalog);
+        renderQuoteBuilder();
+        renderCatalogDataView();
+      } else if (target === 'slabs') {
+        state.slabs = rows.map((r, i) => ({
+          tier: String(pickField(r, ['tier', 'slab', 'name'], 'Tier ' + (i + 1))),
+          minQty: Number(pickField(r, ['min', 'from'], 1)) || 1,
+          maxQty: Number(pickField(r, ['max', 'to'], 99999)) || 99999,
+          discountPct: Number(pickField(r, ['disc', 'pct', 'off'], 0)) || 0
+        }));
+        storage.set('rp_slabs', state.slabs);
+        renderQuoteBuilder();
+        renderCatalogDataView();
+      } else if (target === 'rfp') {
+        const qs = rows.map(r => String(pickField(r, ['question', 'req', 'prompt', 'item'], Object.values(r)[0] || ''))).filter(Boolean);
+        document.getElementById('rfp-input-questions').value = qs.join('\n');
+        generateRfpMatrix();
+        switchView('copilot-outputs');
+        setStudioTab('rfp');
+      } else if (target === 'distributors') {
+        state.distributors = rows.map((r, i) => ({
+          id: String(pickField(r, ['id', 'code'], 'D-' + (200 + i))),
+          name: String(pickField(r, ['distributor', 'dealer', 'name', 'account'], 'Distributor ' + (i + 1))),
+          region: String(pickField(r, ['region', 'zone', 'office', 'city'], 'Central')),
+          week: String(pickField(r, ['week', 'period'], 'W47')),
+          primarySales: Number(String(pickField(r, ['primary', 'sellin', 'billing', 'sales'], 50000)).replace(/[^0-9.-]/g, '')) || 0,
+          secondarySales: Number(String(pickField(r, ['secondary', 'sellout', 'offtake'], 45000)).replace(/[^0-9.-]/g, '')) || 0,
+          creditDays: Number(pickField(r, ['credit', 'aging', 'days'], 30)) || 30,
+          closingStock: Number(String(pickField(r, ['stock', 'inventory'], 10000)).replace(/[^0-9.-]/g, '')) || 0
+        }));
+        storage.set('rp_distributors', state.distributors);
+        renderTrackerAll();
+      } else if (target === 'pipeline') {
+        state.pipeline = rows.map((r, i) => ({
+          id: String(pickField(r, ['id', 'opp'], 'OPP-' + (9000 + i))),
+          account: String(pickField(r, ['account', 'company', 'client', 'customer'], 'Account ' + (i + 1))),
+          agent: String(pickField(r, ['agent', 'rep', 'owner', 'sales'], 'Sales Rep')),
+          region: String(pickField(r, ['region', 'office', 'territory'], 'Central')),
+          product: String(pickField(r, ['product', 'sku', 'item'], 'GTX Pro')),
+          stage: String(pickField(r, ['stage', 'status'], 'Engaging')),
+          value: Number(String(pickField(r, ['value', 'amount', 'close', 'revenue'], 25000)).replace(/[^0-9.-]/g, '')) || 0,
+          daysInStage: Number(pickField(r, ['days', 'age', 'stagnant'], 18)) || 0
+        }));
+        storage.set('rp_pipeline', state.pipeline);
+        renderTrackerAll();
+      } else if (target === 'schemes') {
+        state.schemes = rows.map((r, i) => ({
+          id: 'SCH-U' + i,
+          competitor: String(pickField(r, ['competitor', 'brand', 'rival'], 'Competitor')),
+          region: String(pickField(r, ['region', 'zone'], 'Central')),
+          product: String(pickField(r, ['product', 'sku', 'category'], 'General')),
+          severity: String(pickField(r, ['severity', 'priority', 'risk'], 'Medium')),
+          offer: String(pickField(r, ['offer', 'scheme', 'promo', 'detail'], 'Trade discount scheme')),
+          action: String(pickField(r, ['action', 'counter', 'response'], 'Review margin counter-offer'))
+        }));
+        storage.set('rp_schemes', state.schemes);
+        renderTrackerAll();
+      }
+      closeModal('modal-upload');
+      showToast('Imported ' + rows.length + ' custom records into ' + target + '.', 'success');
+    }
+
+    /* ==================== NAVIGATION & MODALS ==================== */
+    const VIEW_META = {
+      'copilot-builder': ['Quote & Slab Configurator', 'Software 1 · Automated Sales Proposal, Quote & RFP Prep Copilot'],
+      'copilot-outputs': ['Proposal, Deck & RFP Studio', 'Software 1 · Client-Ready Deliverables & Technical Compliance Matrix'],
+      'copilot-data': ['Catalog, Slabs & Pitch Library', 'Software 1 · Grounded Kaggle Catalog & Custom Multi-Format Ingestion'],
+      'tracker-dashboard': ['Executive Command Center', 'Software 2 · AI Distributor Health, Pipeline & Competitor Intelligence'],
+      'tracker-distributors': ['Primary vs. Secondary Sales', 'Software 2 · Weekly Sell-In vs. Offtake Variance & Dealer Risk Flags'],
+      'tracker-pipeline': ['Stagnant Deals & Competitor Schemes', 'Software 2 · CRM Stagnation Monitor & Field Trade Intelligence'],
+      'tracker-brief': ['1-Page Monday Morning Brief', 'Software 2 · Auto-Compiled Leadership Standup Brief']
+    };
+
+    function switchView(viewId) {
+      state.activeView = viewId;
+      document.querySelectorAll('.app-view').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById('view-' + viewId);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === viewId);
+      });
+
+      const meta = VIEW_META[viewId] || ['Workspace', 'RevenuePilot AI'];
+      document.getElementById('page-title').textContent = meta[0];
+      document.getElementById('page-subtitle').textContent = meta[1];
+
+      // Close mobile sidebar
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.add('hidden');
+
+      // Render active view
+      if (viewId === 'copilot-builder') renderQuoteBuilder();
+      if (viewId === 'copilot-outputs') { renderProposalAndDeck(); if (!state.rfpRows.length) generateRfpMatrix(); }
+      if (viewId === 'copilot-data') renderCatalogDataView();
+      if (viewId.startsWith('tracker-')) renderTrackerAll();
+    }
+
+    function setStudioTab(tab) {
+      state.studioTab = tab;
+      document.querySelectorAll('.studio-tab').forEach(btn => {
+        const active = btn.dataset.studioTab === tab;
+        btn.className = 'studio-tab px-3.5 py-2 rounded-xl text-xs font-semibold transition ' +
+          (active ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100');
+      });
+      document.querySelectorAll('.studio-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('studio-panel-' + tab).classList.remove('hidden');
+      if (tab === 'rfp' && !state.rfpRows.length) generateRfpMatrix();
+    }
+
+    function openModal(id) {
+      const m = document.getElementById(id);
+      if (!m) return;
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      if (!m) return;
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    /* ==================== EVENT WIRING ==================== */
+    async function init() {
+      await initUsers();
+
+      // Check existing session
+      const savedSession = storage.get('rp_session', null);
+      if (savedSession && savedSession.email) {
+        enterWorkspace(savedSession);
+      }
+
+      // Auth tabs
+      document.getElementById('tab-login').addEventListener('click', () => setAuthTab('login'));
+      document.getElementById('tab-register').addEventListener('click', () => setAuthTab('register'));
+      document.getElementById('tab-reset').addEventListener('click', () => setAuthTab('reset'));
+      document.getElementById('link-forgot-pw').addEventListener('click', () => setAuthTab('reset'));
+
+      document.getElementById('btn-quick-fill').addEventListener('click', () => {
+        document.getElementById('login-email').value = 'babu.edu@gmail.com';
+        document.getElementById('login-password').value = 'SalesPro@2026';
+        showToast('Filled default credentials for babu.edu@gmail.com', 'info');
+      });
+
+      document.getElementById('btn-toggle-pw').addEventListener('click', () => {
+        const inp = document.getElementById('login-password');
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+      });
+
+      // Sign In
+      document.getElementById('form-login').addEventListener('submit', async e => {
+        e.preventDefault();
+        const email = document.getElementById('login-email').value.trim().toLowerCase();
+        const pw = document.getElementById('login-password').value;
+        const users = await initUsers();
+        const errEl = document.getElementById('login-error');
+        const user = users[email];
+        if (!user || (await hashPassword(pw)) !== user.hash) {
+          errEl.textContent = 'Invalid email or password. Use babu.edu@gmail.com / SalesPro@2026 or reset your password.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        errEl.classList.add('hidden');
+        enterWorkspace({ name: user.name, email: user.email });
+        showToast('Signed in as ' + user.email, 'success');
+      });
+
+      // Register
+      document.getElementById('form-register').addEventListener('submit', async e => {
+        e.preventDefault();
+        const name = document.getElementById('reg-name').value.trim();
+        const email = document.getElementById('reg-email').value.trim().toLowerCase();
+        const pw = document.getElementById('reg-password').value;
+        const users = await initUsers();
+        const errEl = document.getElementById('reg-error');
+        if (users[email]) {
+          errEl.textContent = 'An account with this email already exists. Please Sign In or Reset Password.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        users[email] = { name, email, hash: await hashPassword(pw) };
+        storage.set('rp_users', users);
+        errEl.classList.add('hidden');
+        enterWorkspace({ name, email });
+        showToast('Workspace account created for ' + email, 'success');
+      });
+
+      // Password Reset Flow
+      document.getElementById('btn-send-otp').addEventListener('click', async () => {
+        const email = document.getElementById('reset-email').value.trim().toLowerCase();
+        const users = await initUsers();
+        if (!users[email]) return showToast('No registered account found for ' + email, 'error');
+        state.resetOtpCode = String(Math.floor(100000 + Math.random() * 900000));
+        state.resetTargetEmail = email;
+        document.getElementById('reset-step-1').classList.add('hidden');
+        document.getElementById('reset-step-2').classList.remove('hidden');
+        document.getElementById('otp-banner').innerHTML = '<strong>Verification Code Dispatched to ' + escapeHtml(email) + ':</strong> <span class="font-mono font-bold text-sm">' + state.resetOtpCode + '</span> (displayed here for instant local verification)';
+        showToast('6-digit reset code generated.', 'info');
+      });
+
+      document.getElementById('btn-confirm-reset').addEventListener('click', async () => {
+        const otp = document.getElementById('reset-otp').value.trim();
+        const newPw = document.getElementById('reset-new-pw').value;
+        const errEl = document.getElementById('reset-error');
+        if (otp !== state.resetOtpCode) {
+          errEl.textContent = 'Verification code does not match.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        if (newPw.length < 8) {
+          errEl.textContent = 'New password must be at least 8 characters.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        const users = await initUsers();
+        users[state.resetTargetEmail].hash = await hashPassword(newPw);
+        storage.set('rp_users', users);
+        errEl.classList.add('hidden');
+        document.getElementById('reset-step-2').classList.add('hidden');
+        document.getElementById('reset-step-1').classList.remove('hidden');
+        document.getElementById('login-email').value = state.resetTargetEmail;
+        document.getElementById('login-password').value = '';
+        setAuthTab('login');
+        showToast('Password updated! Please sign in with your new password.', 'success');
+      });
+
+      // Logout & In-App Password Change
+      document.getElementById('btn-logout').addEventListener('click', () => {
+        storage.remove('rp_session');
+        state.user = null;
+        document.getElementById('app-shell').classList.add('hidden');
+        document.getElementById('auth-screen').classList.remove('hidden');
+        showToast('Signed out cleanly.', 'info');
+      });
+
+      document.getElementById('btn-open-account').addEventListener('click', () => openModal('modal-account'));
+      document.getElementById('form-change-pw').addEventListener('submit', async e => {
+        e.preventDefault();
+        const p1 = document.getElementById('acc-new-pw').value;
+        const p2 = document.getElementById('acc-confirm-pw').value;
+        if (p1 !== p2) return showToast('Passwords do not match.', 'error');
+        const users = await initUsers();
+        users[state.user.email].hash = await hashPassword(p1);
+        storage.set('rp_users', users);
+        closeModal('modal-account');
+        document.getElementById('acc-new-pw').value = '';
+        document.getElementById('acc-confirm-pw').value = '';
+        showToast('Password updated for ' + state.user.email, 'success');
+      });
+
+      // Sidebar Navigation
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.dataset.view));
+      });
+      document.querySelectorAll('[data-view-jump]').forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.dataset.viewJump));
+      });
+      document.getElementById('btn-open-sidebar').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.remove('-translate-x-full');
+        document.getElementById('sidebar-backdrop').classList.remove('hidden');
+      });
+      document.getElementById('btn-close-sidebar').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.add('-translate-x-full');
+        document.getElementById('sidebar-backdrop').classList.add('hidden');
+      });
+      document.getElementById('sidebar-backdrop').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.add('-translate-x-full');
+        document.getElementById('sidebar-backdrop').classList.add('hidden');
+      });
+
+      // Modal Close Buttons
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+      });
+
+      // BYOK Modal Controls
+      function openByokModal() {
+        document.getElementById('byok-provider').value = state.byok.provider || 'openai';
+        document.getElementById('byok-model').value = state.byok.model || '';
+        document.getElementById('byok-endpoint').value = state.byok.endpoint || '';
+        document.getElementById('byok-key').value = state.byok.apiKey || '';
+        document.getElementById('byok-temp').value = state.byok.temperature != null ? state.byok.temperature : 0.1;
+        document.getElementById('byok-temp-val').textContent = document.getElementById('byok-temp').value;
+        document.getElementById('byok-status-msg').classList.add('hidden');
+        openModal('modal-byok');
+      }
+      document.getElementById('btn-open-byok-top').addEventListener('click', openByokModal);
+      document.getElementById('btn-open-byok-side').addEventListener('click', openByokModal);
+      document.getElementById('byok-provider').addEventListener('change', e => {
+        const preset = BYOK_PRESETS[e.target.value];
+        if (preset && e.target.value !== 'custom') {
+          document.getElementById('byok-model').value = preset.model;
+          document.getElementById('byok-endpoint').value = preset.endpoint;
+        }
+      });
+      document.getElementById('byok-temp').addEventListener('input', e => {
+        document.getElementById('byok-temp-val').textContent = e.target.value;
+      });
+      document.getElementById('btn-save-byok').addEventListener('click', () => {
+        state.byok = {
+          provider: document.getElementById('byok-provider').value,
+          model: document.getElementById('byok-model').value.trim(),
+          endpoint: document.getElementById('byok-endpoint').value.trim(),
+          apiKey: document.getElementById('byok-key').value.trim(),
+          temperature: Number(document.getElementById('byok-temp').value)
+        };
+        storage.set('rp_byok', state.byok);
+        updateByokIndicators();
+        closeModal('modal-byok');
+        showToast('BYOK AI settings saved locally.', 'success');
+      });
+      document.getElementById('btn-clear-byok').addEventListener('click', () => {
+        state.byok.apiKey = '';
+        storage.set('rp_byok', state.byok);
+        document.getElementById('byok-key').value = '';
+        updateByokIndicators();
+        showToast('Cleared API key. Running in 100% Deterministic Mode.', 'info');
+      });
+      document.getElementById('btn-test-byok').addEventListener('click', async () => {
+        const statusEl = document.getElementById('byok-status-msg');
+        state.byok = {
+          provider: document.getElementById('byok-provider').value,
+          model: document.getElementById('byok-model').value.trim(),
+          endpoint: document.getElementById('byok-endpoint').value.trim(),
+          apiKey: document.getElementById('byok-key').value.trim(),
+          temperature: Number(document.getElementById('byok-temp').value)
+        };
+        statusEl.className = 'p-3 rounded-xl text-xs font-medium bg-slate-100 text-slate-700';
+        statusEl.textContent = 'Testing connection to ' + state.byok.provider + '...';
+        statusEl.classList.remove('hidden');
+        try {
+          const reply = await callByokAI('Respond with exactly: OK', 'Ping');
+          statusEl.className = 'p-3 rounded-xl text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200';
+          statusEl.textContent = 'Connected successfully! Model response: "' + reply.slice(0, 60) + '"';
+        } catch (err) {
+          statusEl.className = 'p-3 rounded-xl text-xs font-medium bg-rose-50 text-rose-700 border border-rose-200';
+          statusEl.textContent = err.message === 'NO_KEY' ? 'Enter an API key first to test live AI connectivity.' : 'Connection failed: ' + err.message;
+        }
+      });
+
+      // Universal Upload Modal
+      document.getElementById('btn-open-upload').addEventListener('click', () => openModal('modal-upload'));
+      document.getElementById('btn-data-upload-trigger').addEventListener('click', () => openModal('modal-upload'));
+      document.getElementById('universal-file-input').addEventListener('change', e => handleFileSelection(e.target.files[0]));
+      document.getElementById('btn-commit-upload').addEventListener('click', commitUpload);
+      document.getElementById('btn-dl-templates').addEventListener('click', downloadSampleTemplates);
+      document.getElementById('btn-dl-all-templates').addEventListener('click', downloadSampleTemplates);
+
+      // Software 1: Quote & Studio Events
+      ['q-client', 'q-contact', 'q-region', 'q-tax', 'q-validity', 'q-terms'].forEach(id => {
+        document.getElementById(id).addEventListener('input', renderQuoteBuilder);
+      });
+      document.getElementById('quote-currency').addEventListener('change', e => {
+        state.currency = e.target.value;
+        renderQuoteBuilder();
+      });
+      document.getElementById('btn-add-line').addEventListener('click', () => {
+        const sku = document.getElementById('add-sku-select').value;
+        const existing = state.quoteLines.find(l => l.sku === sku);
+        if (existing) existing.qty += 5;
+        else state.quoteLines.push({ sku, qty: 10 });
+        renderQuoteBuilder();
+      });
+      document.getElementById('quote-lines-tbody').addEventListener('input', e => {
+        if (e.target.dataset.lineQty !== undefined) {
+          state.quoteLines[Number(e.target.dataset.lineQty)].qty = Math.max(1, Number(e.target.value) || 1);
+          renderQuoteBuilder();
+        }
+      });
+      document.getElementById('quote-lines-tbody').addEventListener('click', e => {
+        const btn = e.target.closest('[data-del-line]');
+        if (btn) {
+          state.quoteLines.splice(Number(btn.dataset.delLine), 1);
+          renderQuoteBuilder();
+        }
+      });
+      document.getElementById('btn-go-proposal').addEventListener('click', () => switchView('copilot-outputs'));
+      document.getElementById('btn-export-quote-xlsx').addEventListener('click', exportQuoteExcel);
+      document.getElementById('btn-export-quote-csv').addEventListener('click', () => {
+        const q = computeQuote();
+        downloadBlob(toCsv(q.rows.map(r => ({ SKU: r.sku, Qty: r.qty, ListPrice: r.listPrice, Slab: r.slab.tier, DiscountPct: r.slab.discountPct, NetUnit: r.netUnit.toFixed(2), LineTotal: r.lineNet.toFixed(2) }))), 'RevenuePilot_Quote.csv', 'text/csv');
+        showToast('Quote CSV downloaded.', 'success');
+      });
+
+      // Studio Tabs & Deck Navigation
+      document.querySelectorAll('.studio-tab').forEach(btn => {
+        btn.addEventListener('click', () => setStudioTab(btn.dataset.studioTab));
+      });
+      document.getElementById('btn-deck-prev').addEventListener('click', () => { state.deckSlide = Math.max(0, state.deckSlide - 1); renderProposalAndDeck(); });
+      document.getElementById('btn-deck-next').addEventListener('click', () => { state.deckSlide = Math.min(5, state.deckSlide + 1); renderProposalAndDeck(); });
+      document.getElementById('deck-dots').addEventListener('click', e => {
+        const btn = e.target.closest('[data-deck-goto]');
+        if (btn) { state.deckSlide = Number(btn.dataset.deckGoto); renderProposalAndDeck(); }
+      });
+      document.getElementById('btn-run-rfp').addEventListener('click', () => { generateRfpMatrix(); showToast('RFP matrix generated from grounded catalog & pitches.', 'success'); });
+      document.getElementById('btn-export-rfp-xlsx').addEventListener('click', () => {
+        if (!window.XLSX) return;
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.rfpRows), 'RFP Compliance Matrix');
+        XLSX.writeFile(wb, 'RevenuePilot_RFP_Matrix.xlsx');
+        showToast('Downloaded RFP Compliance Matrix (.xlsx).', 'success');
+      });
+      document.getElementById('btn-print-studio').addEventListener('click', () => window.print());
+      document.getElementById('btn-dl-studio-html').addEventListener('click', () => {
+        const html = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Commercial Proposal</title><style>body{font-family:Inter,sans-serif;max-width:900px;margin:40px auto;padding:0 20px;color:#0f172a}table{width:100%;border-collapse:collapse}th,td{padding:8px;border-bottom:1px solid #e2e8f0;text-align:left}</style></head><body>' + document.getElementById('proposal-render-target').innerHTML + '</body></html>';
+        downloadBlob(html, 'RevenuePilot_Commercial_Proposal.html', 'text/html');
+        showToast('Downloaded standalone HTML Proposal.', 'success');
+      });
+      document.getElementById('btn-dl-studio-md').addEventListener('click', () => {
+        const q = computeQuote();
+        const md = `# Commercial Proposal — ${q.client}\n\n- **Contact:** ${q.contact}\n- **Region:** ${q.region}\n- **Payment Terms:** ${q.terms}\n- **Grand Total:** ${fmtMoney(q.grandTotal)} (Savings: ${fmtMoney(q.discount)})\n\n| SKU | Qty | List | Slab | Net Total |\n|---|---:|---:|---|---:|\n` + q.rows.map(r => `| ${r.sku} | ${r.qty} | ${fmtMoney(r.listPrice)} | ${r.slab.tier} (${r.slab.discountPct}%) | ${fmtMoney(r.lineNet)} |`).join('\n');
+        downloadBlob(md, 'RevenuePilot_Proposal.md', 'text/markdown');
+        showToast('Downloaded Markdown Proposal.', 'success');
+      });
+
+      // BYOK AI Proposal Enhancement
+      document.getElementById('btn-ai-enhance-proposal').addEventListener('click', async () => {
+        const q = computeQuote();
+        try {
+          showToast('Generating grounded executive positioning via BYOK AI...', 'info');
+          const sys = 'You are a B2B enterprise proposal strategist. STRICT RULE: Never invent any SKU, price, discount, or metric. Only reference the exact JSON figures provided.';
+          const usr = 'Write a crisp 2-paragraph executive value narrative for this verified quote JSON: ' + JSON.stringify({ client: q.client, region: q.region, totalUnits: q.totalUnits, grandTotal: fmtMoney(q.grandTotal), savings: fmtMoney(q.discount), skus: q.rows.map(r => ({ sku: r.sku, qty: r.qty, slab: r.slab.tier })) });
+          state.aiProposalNote = await callByokAI(sys, usr);
+          renderProposalAndDeck();
+          showToast('BYOK AI executive positioning applied.', 'success');
+        } catch (err) {
+          if (err.message === 'NO_KEY') {
+            openByokModal();
+            showToast('Add any BYOK AI key to generate custom AI prose (deterministic proposal is already complete).', 'warn');
+          } else {
+            showToast('AI request failed: ' + err.message, 'error');
+          }
+        }
+      });
+
+      // Editable Slabs & Catalog Reset
+      document.getElementById('slabs-edit-tbody').addEventListener('input', e => {
+        const idx = Number(e.target.dataset.slabIdx);
+        const field = e.target.dataset.slabField;
+        if (!isNaN(idx) && field) {
+          state.slabs[idx][field] = Number(e.target.value) || 0;
+          storage.set('rp_slabs', state.slabs);
+          renderQuoteBuilder();
+        }
+      });
+      document.getElementById('btn-reset-catalog').addEventListener('click', () => {
+        state.catalog = DEFAULT_CATALOG.slice();
+        state.slabs = DEFAULT_SLABS.slice();
+        storage.set('rp_catalog', state.catalog);
+        storage.set('rp_slabs', state.slabs);
+        renderCatalogDataView();
+        renderQuoteBuilder();
+        showToast('Restored Kaggle / Maven Analytics sample catalog & slabs.', 'success');
+      });
+
+      // Software 2: Tracker Controls
+      document.getElementById('trk-region-filter').addEventListener('change', e => { state.trkRegion = e.target.value; renderTrackerAll(); });
+      document.getElementById('trk-stagnant-slider').addEventListener('input', e => { state.trkStagnantDays = Number(e.target.value); renderTrackerAll(); });
+      document.getElementById('trk-variance-slider').addEventListener('input', e => { state.trkVariancePct = Number(e.target.value); renderTrackerAll(); });
+      document.getElementById('dist-search').addEventListener('input', e => { state.distSearch = e.target.value; renderTrackerAll(); });
+      document.getElementById('btn-trk-export-xlsx').addEventListener('click', exportTrackerExcel);
+      document.getElementById('btn-trk-open-brief').addEventListener('click', () => switchView('tracker-brief'));
+      document.getElementById('btn-export-dist-csv').addEventListener('click', () => {
+        const m = computeTrackerMetrics();
+        downloadBlob(toCsv(m.dists), 'RevenuePilot_Distributors_Variance.csv', 'text/csv');
+        showToast('Distributor variance CSV downloaded.', 'success');
+      });
+      document.getElementById('btn-export-pipe-csv').addEventListener('click', () => {
+        const m = computeTrackerMetrics();
+        downloadBlob(toCsv(m.pipes), 'RevenuePilot_CRM_Pipeline.csv', 'text/csv');
+        showToast('CRM pipeline CSV downloaded.', 'success');
+      });
+
+      // Log Competitor Scheme Modal
+      document.getElementById('btn-open-scheme-modal').addEventListener('click', () => openModal('modal-scheme'));
+      document.getElementById('form-add-scheme').addEventListener('submit', e => {
+        e.preventDefault();
+        state.schemes.unshift({
+          id: 'SCH-' + Date.now(),
+          competitor: document.getElementById('sch-comp').value.trim(),
+          region: document.getElementById('sch-region').value,
+          product: document.getElementById('sch-prod').value.trim(),
+          severity: document.getElementById('sch-sev').value,
+          offer: document.getElementById('sch-offer').value.trim(),
+          action: document.getElementById('sch-action').value.trim()
+        });
+        storage.set('rp_schemes', state.schemes);
+        e.target.reset();
+        closeModal('modal-scheme');
+        renderTrackerAll();
+        showToast('Competitor scheme alert logged & synced to Monday Brief.', 'success');
+      });
+
+      // Monday Brief Exports & BYOK AI Synthesis
+      document.getElementById('btn-print-brief').addEventListener('click', () => window.print());
+      document.getElementById('btn-dl-brief-html').addEventListener('click', () => {
+        const html = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>1-Page Monday Morning Leadership Brief</title><style>body{font-family:Inter,sans-serif;max-width:900px;margin:32px auto;padding:0 20px;color:#0f172a}</style></head><body>' + document.getElementById('monday-brief-render').innerHTML + '</body></html>';
+        downloadBlob(html, 'Monday_Morning_Leadership_Brief.html', 'text/html');
+        showToast('Downloaded 1-Page HTML Leadership Brief.', 'success');
+      });
+      document.getElementById('btn-dl-brief-md').addEventListener('click', () => {
+        const m = computeTrackerMetrics();
+        const md = `# 1-Page Monday Morning Leadership Brief\n\n- **Region:** ${state.trkRegion}\n- **Primary Billing:** ${fmtMoney(m.totPrimary, true)}\n- **Secondary Offtake:** ${fmtMoney(m.totSecondary, true)}\n- **Net Variance:** ${m.netVarPct.toFixed(1)}%\n- **At-Risk Dealers:** ${m.atRiskDists.length}\n- **Stagnant Pipeline:** ${fmtMoney(m.stagnantVal, true)} (${m.stagnantDeals.length} deals)\n\n## Top At-Risk Distributors\n` + m.atRiskDists.map(d => `- **${d.name}** (${d.region}): ${d.flag}, Variance ${d.variancePct.toFixed(1)}%, Health ${d.healthScore}/100`).join('\n');
+        downloadBlob(md, 'Monday_Morning_Leadership_Brief.md', 'text/markdown');
+        showToast('Downloaded Markdown Leadership Brief.', 'success');
+      });
+      document.getElementById('btn-ai-brief').addEventListener('click', async () => {
+        const m = computeTrackerMetrics();
+        try {
+          showToast('Synthesizing executive action plan via BYOK AI...', 'info');
+          const sys = 'You are a Chief Revenue Officer chief of staff. STRICT RULE: Cite only exact numbers from the JSON payload; never fabricate figures or account names.';
+          const usr = 'Write 3 sharp Monday morning leadership standup talking points based on this verified JSON: ' + JSON.stringify({
+            region: state.trkRegion, netVariancePct: Number(m.netVarPct.toFixed(1)),
+            atRiskDealers: m.atRiskDists.map(d => ({ name: d.name, flag: d.flag, variancePct: Number(d.variancePct.toFixed(1)) })),
+            stagnantDeals: m.stagnantDeals.map(p => ({ account: p.account, value: p.value, days: p.daysInStage })),
+            highSchemes: m.highSchemes.map(s => ({ competitor: s.competitor, region: s.region, offer: s.offer }))
+          });
+          state.aiBriefNote = await callByokAI(sys, usr);
+          renderTrackerAll();
+          showToast('BYOK AI synthesis added to Monday Brief.', 'success');
+        } catch (err) {
+          if (err.message === 'NO_KEY') {
+            openByokModal();
+            showToast('Add any BYOK AI key for AI commentary (deterministic brief is already complete).', 'warn');
+          } else {
+            showToast('AI request failed: ' + err.message, 'error');
+          }
+        }
+      });
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  })();
+  </script>
+</body>
+</html>
