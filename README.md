@@ -36,8 +36,8 @@ RevenuePilot AI is a **production-ready, plug-and-play** sales productivity suit
 
 | Field | Value |
 |-------|-------|
-| Email | `babu.edu@gmail.com` |
-| Password | `SalesPro@2026` |
+| Email | `demo@revenuepilot.ai` |
+| Password | `DemoPass@2026` |
 
 > Includes in-app account creation and password reset.
 
